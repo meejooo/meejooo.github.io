@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الرياضيات | اختبارات مجودي</title>
+<meta name="robots" content="noindex"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101a33);--ink:light-dark(#14234f,#eef3ff);--soft:light-dark(#52608a,#aebbe0);--card:light-dark(#fff,#1a2748);--line:light-dark(#cfdcf5,#33446f);--grid:light-dark(#e6eefb,#18244a);--blue:#1d4ed8;--deep:light-dark(#1d4ed8,#1b3fa8);--tint:light-dark(#e9f0ff,#223362);--yel:#ffd23f;--red:light-dark(#d5382c,#ff8a7f);--redbg:light-dark(#ffe9e6,#4a2230);--ok:light-dark(#0d7a4a,#6be0a6);--okbg:light-dark(#dff6ea,#123f36)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;color:var(--ink);background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;font:500 18px/1.65 Cairo,Arial,sans-serif;overflow-x:clip;touch-action:manipulation;-webkit-text-size-adjust:100%}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(32px,5vw,50px);line-height:1.2;font-weight:900}h2{font-size:26px;font-weight:900;line-height:1.35}h3{font-size:19px;font-weight:700}
+button{font:700 17px/1.4 Cairo,Arial,sans-serif;color:inherit;background:var(--card);border:2px solid var(--line);border-radius:14px;min-height:48px;padding:8px 18px;cursor:pointer;-webkit-user-select:none;user-select:none;color:var(--ink)}
+button:focus-visible{outline:4px solid var(--yel);outline-offset:2px}
+button.go{background:var(--blue);border-color:var(--blue);color:#fff}button.yel{background:var(--yel);border-color:var(--yel);color:#14234f}
+button:disabled{cursor:default}
+.wrap{max-width:1160px;margin:auto;padding:0 20px}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.25;margin:0 5px;direction:ltr}.fr>b{font-weight:inherit;padding:0 5px}.fr>b+b{border-top:2px solid currentColor}
+.mx{display:inline-flex;align-items:center;direction:ltr;vertical-align:middle}
+.sy{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:Arial,sans-serif;font-weight:700;padding:0 5px}
+.ex{unicode-bidi:isolate;white-space:nowrap}
+u{text-decoration-thickness:3px;text-underline-offset:6px;text-decoration-color:var(--red)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.hero{background:var(--deep);color:#fff;padding:34px 0 0;overflow:hidden}
+.hero p{font-size:19px;margin-top:6px;max-width:60ch}
+.hero .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.hh{display:flex;gap:20px;align-items:flex-start}.hh>div:first-child{flex:1}.hh svg{display:block;transform:rotate(-8deg)}@media(max-width:600px){.hh svg{width:74px}}
+.gh2{color:#fff;font-weight:700;border:2px solid #ffffff88;border-radius:14px;padding:8px 18px;text-decoration:none}
+.st{background:var(--yel);color:#14234f;border-radius:30px;padding:4px 16px;font-weight:900;font-size:20px;white-space:nowrap;align-self:center}button.gh{background:none;color:#fff;border-color:#ffffff88;font-size:15px}
+.ruler{position:relative;background:var(--yel);color:#14234f;margin-top:50px;height:96px;border-radius:14px 14px 0 0;display:grid;grid-template-columns:repeat(8,1fr);background-image:repeating-linear-gradient(to left,#14234f 0 2px,transparent 2px calc(100%/40));background-size:100% 16px;background-repeat:no-repeat}
+.ruler button{all:unset;cursor:pointer;text-align:center;padding-top:26px;font:900 26px/1 Cairo,Arial;border-inline-start:3px solid #14234f;box-sizing:border-box}
+.ruler button:first-child{border:0}.ruler small{display:block;font:700 13px/1.4 Cairo,Arial;margin-top:8px}
+.ruler button:focus-visible{outline:4px solid #fff}
+.pen{position:absolute;bottom:100%;height:46px;width:46px;transform:translateX(50%);transition:right .6s}
+.tabs{display:flex;gap:10px;margin:22px 0;flex-wrap:wrap}.tabs button{flex:1 1 150px;font-size:19px}.tabs [aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px;padding-bottom:20px}
+.les{text-align:start;padding:16px 18px;display:flex;flex-direction:column;gap:4px;font-weight:500;font-size:16px;color:var(--soft)}
+.les h3{color:var(--ink)}.bar{height:12px;border-radius:9px;background:var(--tint);overflow:hidden;margin-top:auto}.bar i{display:block;height:100%;background:var(--blue)}
+.plan{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:40px}.plan ol{margin:6px 0 0;padding-inline-start:26px}
+</style>
+<main id="home">
+<section class="hero"><div class="wrap"><div class="hh"><div>
+<h1>الرياضيات</h1>
+<p>رياضيات الصف الخامس، الفصل الأول. نشرح، ثم نتدرب، ثم نجتاز نموذج كل جزء بنسبة ١٠٠٪.</p>
+<div class="row"><button class="yel" id="cont" data-a="cont">ابدئي المذاكرة</button><a class="gh2" href="./">كل المواد</a><span class="st" id="hs"></span><button class="gh" id="hm" data-a="mute"></button></div></div><div id="hp"></div></div>
+<div class="ruler" id="ruler"></div>
+</div></section>
+<div class="wrap">
+<div class="plan" id="prog" style="margin:22px 0 0"></div>
+<div class="tabs" role="tablist" id="tabs"></div>
+<div class="grid" id="list"></div>
+<div class="plan" id="plan"></div>
+</div>
+</main>
+<style>
+.top{background:var(--deep);color:#fff;padding:12px 0}.top .wrap{display:flex;align-items:center;gap:14px}.top h2{font-size:20px;flex:1}
+.nums{display:flex;gap:6px;overflow-x:auto;padding:14px 0 6px}.nums button{flex:none;min-width:44px;min-height:44px;padding:0;font-size:16px;border-radius:11px}
+.nums .on{border-color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}.nums .a{background:var(--tint)}.nums .r{background:var(--okbg);color:var(--ok)}.nums .w{background:var(--redbg);color:var(--red)}
+.work{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;padding:12px 0 40px;align-items:start}
+@media(max-width:700px){.work{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:20px 22px}
+.q{font-size:23px;font-weight:700;line-height:1.75;margin-bottom:16px}.big{display:block;font-size:32px;text-align:center;padding:12px 0 4px;font-weight:700}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.opts button{min-height:72px;font-size:22px;display:flex;align-items:center;gap:10px;text-align:start;padding:8px 14px}
+.opts .k{color:var(--soft);font-size:16px}
+@media(max-width:480px){.opts{grid-template-columns:minmax(0,1fr)}.opts button{min-height:56px}}
+.sel{border-color:var(--blue);background:var(--tint)}.good{border-color:var(--ok)!important;background:var(--okbg)!important}.bad{border-color:var(--red)!important;background:var(--redbg)!important}
+.fields{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:14px}.fields label{font-size:16px;color:var(--soft);flex:1 1 130px;display:block}.fields button{display:block;width:100%;font-size:26px;min-height:60px;color:var(--ink)}
+.pad{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;direction:ltr}.pad button{font-size:22px;padding:4px;min-height:52px}
+.tiles{display:flex;flex-wrap:wrap;gap:10px}.slot{min-height:70px;border:2px dashed var(--line);border-radius:14px;padding:10px;margin-bottom:14px}
+.act{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.act button{flex:1 1 140px}
+.fb{margin-top:18px;border-radius:14px;padding:14px 18px;font-size:19px}.fb.y{background:var(--okbg)}.fb.n{background:var(--redbg)}.fb b.t{display:block;font-size:21px}.fb.y .t{color:var(--ok)}.fb.n .t{color:var(--red)}
+.m{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.m>span{font-size:19px;font-weight:700}
+canvas{display:block;width:100%;height:clamp(280px,48vh,460px);border-radius:12px;background-color:#fff;background-image:linear-gradient(#e6eefb 1px,transparent 1px),linear-gradient(90deg,#e6eefb 1px,transparent 1px);background-size:24px 24px;touch-action:none;border:2px solid var(--line)}
+.ph{display:flex;align-items:center;gap:8px;margin-bottom:10px}.ph h3{flex:1}
+.v{display:inline-grid;direction:ltr;grid-template-columns:auto auto;text-align:right;column-gap:14px;border-bottom:3px solid currentColor;padding-bottom:4px}.v i{font-style:normal}
+.ld{display:inline-flex;direction:ltr}.ld span{padding:2px 14px;border-bottom:3px solid}.ld span+span{border:0;border-top:3px solid;border-left:3px solid}
+.lesson{max-width:820px;margin:22px auto 50px;font-size:20px}.lesson h3{margin-top:22px;font-size:21px}.lesson ul{margin:6px 0;padding-inline-start:24px}.lesson li{margin:6px 0}
+.eg{background:var(--tint);border-radius:14px;padding:14px 18px;margin-top:10px}.trap{background:var(--yel);color:#14234f;border-radius:14px;padding:12px 18px;margin-top:18px;font-weight:700}
+.pv{direction:ltr;border-collapse:collapse;margin:14px auto;text-align:center;table-layout:fixed;width:100%}.pv td,.pv th{border:2px solid var(--line);padding:5px 1px;font-size:22px}.pv th{font-size:14px;font-weight:700;background:var(--tint);line-height:1.4}.pv .h{background:var(--yel);color:#14234f;font-weight:900}
+.fb2{display:flex;direction:ltr;gap:10px;margin:14px 0}.fb2 div{display:flex;flex:1;border:2px solid var(--ink);height:44px}.fb2 i{flex:1;border-right:2px solid var(--ink)}.fb2 i:last-child{border:0}.fb2 i.f{background:var(--yel)}
+.score{font-size:clamp(46px,9vw,76px);font-weight:900;line-height:1.2}.tb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:12px;align-items:center;margin:8px 0;font-size:17px}.tb .bar{margin:0}
+.rev{border-top:2px solid var(--line);padding:16px 0}.rev .q{font-size:20px;margin:0}
+.opts{align-items:stretch}.opts button{flex-wrap:wrap;position:relative}.opts button>.ic{flex:none}.opts button>.why{flex:0 0 100%;text-align:start;font-size:17px;font-weight:700;line-height:1.7;border-top:2px dashed currentColor;padding-top:8px}
+.opts button>span:nth-child(2){flex:1;text-align:center}.ic{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#fff!important;font-size:22px;line-height:1;text-align:center!important}.good .ic{background:#0d7a4a}.bad .ic{background:#d5382c}
+@keyframes pop{0%{transform:scale(.94)}55%{transform:scale(1.03)}100%{transform:none}}.pop{animation:pop .35s}
+@keyframes hop{0%,100%{transform:none}40%{transform:translateY(-12px) rotate(4deg)}}@keyframes nod{0%,100%{transform:none}30%{transform:rotate(-7deg)}70%{transform:rotate(7deg)}}.talk .yes{animation:hop .5s 2}.talk .no{animation:nod .45s}
+.talk{display:flex;align-items:center;gap:12px;margin-top:18px}.talk svg{flex:none}.talk>div{flex:1;background:var(--tint);border-radius:18px 4px 18px 18px;padding:12px 18px;font-weight:700;font-size:18px}
+.conf{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:9}.conf i{position:absolute;top:-20px;width:12px;height:18px;border-radius:3px;opacity:0;animation:fall 1.6s ease-in}@keyframes fall{0%{opacity:1}100%{opacity:.9;transform:translateY(105vh) rotate(620deg)}}
+.ph{flex-wrap:wrap}.ph h3{flex:1 1 100px}.ph button{padding:6px 12px}.ink{width:44px;border-radius:50%;padding:0!important}.ink[aria-pressed=true]{border:4px solid var(--yel);outline:2px solid var(--ink)}
+.play{background:var(--tint);border-radius:16px;padding:16px;margin-top:10px}.play table,.play td{background:var(--card)}.say{background:var(--card);border-radius:14px;padding:12px 16px;margin-top:12px;text-align:center}
+.pv td{padding:0}.pv td button{all:unset;display:block;width:100%;min-height:52px;line-height:52px;cursor:pointer}.c{justify-content:center}.c button{min-width:48px;padding:8px 12px}
+.hg{display:grid;grid-template-columns:repeat(10,1fr);direction:ltr;max-width:340px;margin:12px auto;border:2px solid var(--ink)}.hg button{all:unset;cursor:pointer;aspect-ratio:1;border:1px solid var(--line);background:var(--card);box-sizing:border-box}.hg .f,.fb2 .f,.area .f{background:var(--yel)!important;color:#14234f}
+.area{display:grid;grid-template-columns:3fr 1.4fr;grid-template-rows:120px 64px;max-width:440px;margin:12px auto;direction:rtl}.area button{border-radius:0;border-color:var(--ink);font-size:20px;padding:4px}
+.stars{font-size:30px;letter-spacing:4px;text-align:center;color:#e0a100;min-height:50px}.kids{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px;text-align:center}.kids div{background:var(--card);border-radius:12px;padding:8px 2px}.kids span{display:block;color:#e0a100}
+.ops button{font-size:28px;margin:0 6px}.fb2 button{all:unset;flex:1;cursor:pointer;border-right:2px solid var(--ink);background:var(--card)}.fb2 button:last-child{border:0}.fb2 div{height:64px}
+.pg{display:flex;align-items:center;gap:18px;flex-wrap:wrap}.pg>b{font-size:40px;font-weight:900;line-height:1.2}.pg>div{flex:1 1 220px;display:grid;gap:5px;font-size:16px}
+.sol{margin:8px 0 0;padding-inline-start:26px;list-style:arabic-indic;font-weight:500}.hist{grid-column:1/-1}
+.lamps{display:flex;align-items:center;gap:10px;margin-bottom:12px;color:var(--soft);font-size:16px}.lamps i{font-style:normal;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:3px dashed var(--line);font-weight:900}.lamps .on{background:var(--yel);border:3px solid var(--yel);color:#14234f}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}.chips span{border:2px solid var(--line);border-radius:12px;padding:4px 14px;font-weight:700}.chips span span{border:0;padding:0 5px}.chips .fr b+b{border-top:2px solid}
+.lines small{display:block;font-size:15px;font-weight:500;color:var(--soft)}
+#sess{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#stage{position:relative;min-height:calc(100vh - 72px);padding-bottom:110px}canvas#ink{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:0;background:none;pointer-events:none;z-index:5;touch-action:auto}
+html.draw #stage{touch-action:none;cursor:crosshair}
+.tools{position:fixed;inset-inline:0;bottom:0;z-index:8;display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;background:var(--card);border-top:2px solid var(--line);padding:8px 10px calc(8px + env(safe-area-inset-bottom))}
+.tools button{min-height:46px;min-width:46px;padding:4px 10px;font-size:15px;display:grid;place-items:center}.tools i{width:26px;height:26px;border-radius:50%;border:2px solid #fff}.tools svg{width:28px;height:28px}.tools [aria-pressed=true]{background:var(--yel);border-color:var(--ink);color:#14234f}.sep{width:2px;height:30px;background:var(--line)}
+@media(max-width:600px){.tools button{min-width:40px;min-height:42px;padding:2px 6px;font-size:13px}.tools{gap:4px}}
+.work.solo{grid-template-columns:minmax(0,1fr)}.work.teach{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}@media(max-width:1000px){.work.teach{grid-template-columns:minmax(0,1fr)}}
+.src{color:var(--soft);font-size:14px}
+.tell{display:flex;align-items:center;gap:12px;margin:10px 0 16px}.tell svg{flex:none;width:54px}.tell>div{background:var(--tint);border-radius:18px 4px 18px 18px;padding:12px 18px;font-weight:700;font-size:20px;flex:1}
+.vis{margin:12px 0}.bx{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:10px;text-align:center}.bx.col{grid-template-columns:1fr}.bx.bars{grid-template-columns:repeat(3,1fr)}.bx>div{background:var(--yel);color:#14234f;border-radius:14px;padding:12px;font-size:20px;font-weight:700}.bx.bars>div+div{background:var(--blue);color:#fff}
+svg.pic{display:block;width:100%;max-width:440px;margin:auto}
+.steps{list-style:none;margin:8px 0;padding:0;display:grid;gap:8px}.steps button{width:100%;text-align:start;font-size:19px;font-weight:700;padding:9px 16px;position:relative}
+.hid>*{visibility:hidden}.hid{border-style:dashed;position:relative}.hid::after{content:'اضغطي لنكشف الخطوة';position:absolute;inset:0;display:grid;place-items:center;color:var(--soft);font-size:16px}.whyb.hid::after{content:'ليه سوينا كذا؟ فكّري ثم اضغطي'}.hid2{visibility:hidden}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px;margin-top:12px}.whyb,.mem{border-radius:14px;padding:12px 16px;text-align:start;font-size:18px;font-weight:500}.whyb b,.mem b{display:block;font-weight:900}.whyb span{display:block}.mem{background:var(--yel);color:#14234f}.mem b:not(:first-child),.mem span b{display:inline;color:#b3261e}
+.tog{margin-top:20px;border-top:2px dashed var(--line);padding-top:14px}.tog .q{font-size:21px;margin:4px 0 12px}.o3{grid-template-columns:repeat(3,minmax(0,1fr))}.opts.o3 button{padding:10px;font-size:19px;align-content:flex-start}.opts.o3 button>span:first-child{flex:1;text-align:center}.opts.o3 .why{font-size:15px}@media(max-width:600px){.o3{grid-template-columns:1fr}}
+.opts.o3 button>.ic{flex:0 0 38px}@media(min-width:1001px){.work:not(.solo) #padbox{position:sticky;top:10px}}
+.lines{display:grid;gap:10px}.lines button{text-align:start;font-size:20px;padding:12px 18px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px}.flip{min-height:170px;display:grid;align-content:center;gap:12px;text-align:center;font-size:20px}.flip b{font-size:22px;min-height:60px}.flip.on{background:var(--yel);border-color:var(--yel);color:#14234f}
+.cups{display:flex;justify-content:center;gap:22px;direction:rtl}.cups div{position:relative;width:90px;height:130px;border:4px solid currentColor;border-top:0;border-radius:0 0 18px 18px;overflow:hidden;display:grid;place-items:center}.cups span[style]{position:absolute;inset:auto 0 0;background:#8fc4ff}.cups b{position:relative;font-size:22px}
+.part{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px 18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 14px;align-items:center;font-size:16px;color:var(--soft)}.part h3{color:var(--ink)}.part .no{width:48px;height:48px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:22px}.part.won .no{background:var(--yel);color:#14234f}.part .btns,.part .bar,.part .lk{grid-column:1/-1}.btns{display:flex;flex-wrap:wrap;gap:8px}.btns button{flex:1 1 auto;font-size:16px;padding:6px 12px;color:var(--ink)}.btns .go{color:#fff}.btns .yel{color:#14234f}.part.lock{background:none;border-style:dashed}.part.lock .no{background:var(--line);color:var(--ink)}
+.ruler small{white-space:nowrap}
+#cnt{white-space:nowrap}
+@media(max-width:600px){.top{padding:8px 0}.top .wrap{flex-wrap:wrap;gap:6px 10px}.top h2{order:3;flex:1 0 100%;font-size:17px;line-height:1.4}.top button[data-a=home]{min-height:42px;padding:4px 14px}#cnt{margin-inline-start:auto}#mu{display:none}.st{font-size:17px;padding:3px 12px}.card{padding:16px 14px}.wrap{padding:0 12px}.tell svg,.talk svg{width:44px}.tell>div,.talk>div{font-size:17px;padding:10px 13px}
+.tools{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;gap:5px}.tools button{flex:none;white-space:nowrap}}
+@media(max-height:500px){.top{padding:4px 0}.top button{min-height:40px}.tools{padding:3px 8px}.tools button{min-height:40px;min-width:42px}.nums{padding:8px 0 2px}}
+svg.venn{display:block;width:100%;max-width:330px;margin:10px auto}
+</style>
+<main id="sess" hidden>
+<div class="top"><div class="wrap"><button data-a="home">الرئيسية</button><h2 id="st"></h2><span id="cnt"></span><span class="st" id="ss"></span><button class="gh" id="mu" data-a="mute"></button></div></div>
+<div class="wrap" id="stage"><div id="full"></div><div id="qa"><div class="nums" id="nums"></div>
+<div class="work" id="work"><div class="card" id="q"></div>
+<div class="card" id="padbox"><div class="ph"><h3>المسودة</h3><button data-a="pwipe">مسح المسودة</button></div><canvas id="cv" aria-label="مساحة للكتابة بالقلم أو الإصبع"></canvas></div></div></div>
+<canvas id="ink" aria-hidden="true"></canvas></div>
+<div class="tools" id="tools" role="toolbar" aria-label="أدوات القلم"></div>
+</main>
+<script>
+/* Markup in strings: [a/b] fraction, [w a/b] mixed number, _5_ underlined digit, {<} sign drawn exactly as printed,
+   $...$ one big centred expression, V(top|op|bottom) column sum, L(divisor|dividend) long division. Digits are shown as ٠-٩. */
+const TOPICS=[
+{n:'القيمة المنزلية',s:'قراءة الأعداد الكبيرة وكتابتها ومقارنتها'},
+{n:'الكسور العشرية',s:'التحويل والمقارنة والصيغ'},
+{n:'الجمع والطرح والتقريب',s:'التقدير وحساب الكسور العشرية'},
+{n:'خصائص العمليات',s:'الإبدال والتجميع والتوزيع والمحايد'},
+{n:'الضرب',s:'ذهنيًا وبالتقدير وبرقمين'},
+{n:'القسمة',s:'ذهنيًا وبالباقي والمسائل'},
+{n:'العبارات والمعادلات',s:'المتغيرات والترتيب وحل المسائل'},
+{n:'الكسور والأعداد الكسرية',s:'التحويل والتقريب والمقارنة'}];
+
+/* t: mc | tf | num | order.  p = topic index, x = explanation */
+const Q=[];
+const mc=(n,p,q,o,a,x)=>Q.push({id:'c'+n,t:'mc',n,p,q,o,a,x});
+const tf=(n,p,q,a,x)=>Q.push({id:'t'+n,t:'tf',n,p,q,a,x});
+const mt=(n,g,p,q,a,x)=>Q.push({id:'m'+n,t:'pair',n,g,p,q,a,x});
+const nm=(id,p,q,f,x)=>Q.push({id:'e'+id,t:'num',p,q,f,x});
+const or=(id,p,q,o,a,x)=>Q.push({id:'e'+id,t:'order',p,q,o,a,x});
+
+mc(1,0,'القيمة المنزلية للرقم الذي تحته خط في العدد $4_9_1306200513$ هي:',['900','9000000','90000000000','90000'],2,'على يمين 9 عشرة أرقام، فنكتب 9 وبعدها 10 أصفار.');
+mc(2,1,'الكسر [56/1000] يساوي:',['0,56','56','5,6','0,056'],3,'المقام 1000 فيه 3 أصفار، فنحتاج 3 منازل بعد الفاصلة: 0,056');
+mc(3,2,'ناتج تقدير 10,08 + 5,6 إلى أقرب عدد صحيح هو:',['16','19','11','13'],0,'10,08 تقرّب إلى 10، و 5,6 تقرّب إلى 6. إذن 10 + 6 = 16');
+mc(4,4,'تقدير ناتج الضرب 42 × 16 بالتقريب إلى أقرب عشرة هو:',['536','800','220','320'],1,'42 تقرّب إلى 40، و 16 تقرّب إلى 20. إذن 40 × 20 = 800');
+mc(5,3,'خاصية الضرب المستعملة في $(7 × 100) × 6 = 7 × (100 × 6)$ هي:',['العنصر المحايد','الإبدال','التجميع','التوزيع'],2,'ترتيب الأعداد لم يتغير، والذي تحرّك هو الأقواس. هذه خاصية التجميع.');
+mc(6,5,'أوجدي ناتج القسمة ذهنيًا: $270 ÷ 9$',['172','30','70','100'],1,'27 ÷ 9 = 3، ونضيف الصفر: 30');
+mc(7,5,'قطع سائق 235 كيلومترًا في 4 ساعات. كم كيلومترًا تقريبًا قطع السائق في الساعة؟',['80','20','60','30'],2,'نستعمل عددًا متناغمًا: 240 ÷ 4 = 60 تقريبًا.');
+mc(8,2,'لدى فاطمة 6,4 م من القماش، استعملت منها 2,8 م لخياطة ثوب؛ فكم بقي من القماش؟',['9,2 م','3,6 م','2,9 م','4,4 م'],1,'«كم بقي» تعني الطرح: 6,4 − 2,8 = 3,6 م');
+mc(9,0,'العدد الأكبر من 21305 هو:',['5978','21035','6928','400001'],3,'400001 فيه 6 منازل، أما 21305 ففيه 5 منازل. و 21035 أصغر لأن رقم المئات 0 أقل من 3.');
+mc(10,6,'إذا كانت ف = 10، فما ناتج قسمة ف على 2؟',['5','8','6','7'],0,'نضع 10 مكان ف: 10 ÷ 2 = 5');
+mc(11,6,'إذا كانت أ = 3، وج = 6، فما ناتج طرح أ من ج؟',['2','1','4','3'],3,'طرح أ من ج يعني ج − أ = 6 − 3 = 3');
+mc(12,6,'ما قيمة العبارة الآتية؟ $4 × (15 − 3)$',['3','65','48','8'],2,'الأقواس أولًا: 15 − 3 = 12، ثم 4 × 12 = 48');
+mc(13,7,'العدد الكسري المكافئ للكسر [29/8] هو:',['[3 5/8]','[3 7/8]','[2 1/8]','[2 3/8]'],0,'29 ÷ 8 = 3 والباقي 5، إذن [3 5/8]');
+mc(14,6,'يبين الشكل استطلاع آراء عدد من الطالبات حول الهوايات المفضلة لديهن. ما عدد الطالبات اللاتي يفضلن الهوايات الثلاث معًا؟@VENN@',['5','2','4','3'],1,'المنطقة التي تشترك فيها الدوائر الثلاث في الوسط فيها العدد 2.');
+mc(15,7,'قارني بين العددين، واختاري الإشارة المناسبة: $[9/4] ○ [3 1/4]$',['{<}','{>}','{×}','{=}'],1,'[9/4] = [2 1/4]، وهو أصغر من [3 1/4]. فتحة الإشارة جهة العدد الأكبر، وهو هنا على اليسار.');
+mc(16,0,'القيمة المنزلية للرقم الذي تحته خط $8_7_00093$ هي:',['70000','700000','7','7000'],1,'على يمين 7 خمسة أرقام، فنكتب 7 وبعدها 5 أصفار: 700000');
+mc(17,3,'قيمة العبارة العددية 4 (3 + 5) باستعمال خاصية التوزيع:',['42','12','22','32'],3,'(4 × 3) + (4 × 5) = 12 + 20 = 32');
+mc(18,1,'يكتب الكسر العشري 54,7 بالصيغة التحليلية:',['7 + 5 + 4','400 + 50 + 7','50 + 7 + 0,4','50 + 4 + 0,7'],3,'5 في العشرات = 50، و 4 في الآحاد، و 7 في أجزاء العشرة = 0,7');
+mc(19,2,'تقدير ناتج جمع الكسرين العشريين 4138,807 + 2734,34 لأقرب ألف:',['6000','7000','8000','5000'],1,'4138 تقرّب إلى 4000، و 2734 تقرّب إلى 3000. المجموع 7000');
+mc(20,2,'أوجدي ناتج الطرح: $125,87 − 74,34$',['523,85','43,385','34,385','51,53'],3,'الفاصلة تحت الفاصلة: 87 − 34 = 53 جزءًا من مئة، و 125 − 74 = 51. الناتج 51,53');
+mc(21,6,'إذا كانت الكميتان متساويتين عند المقارنة بين عددين فإنهما تشكلان:',['متباينة','عملية جمع','متتابعة','معادلة'],3,'التساوي (=) يكوّن معادلة. أما المتباينة ففيها أكبر من أو أصغر من.');
+mc(22,0,'سمّي منزلة الرقم الذي تحته خط: $8_6_57239$',['عشرات','عشرات الألوف','مئات الألوف','مئات'],2,'نعد من اليمين: آحاد، عشرات، مئات، آحاد الألوف، عشرات الألوف، مئات الألوف.');
+mc(23,0,'يكتب العدد 12 مليونًا و 324 ألفًا و 687 بالصيغة القياسية:',['1432987','12324687','12098700','32412687'],1,'نكتب الدورات بالترتيب: 12 ثم 324 ثم 687');
+mc(24,2,'ناتج جمع الكسرين العشريين $125,49 + 74,34$',['865,83','388,65','856,83','199,83'],3,'49 + 34 = 83 جزءًا من مئة، و 125 + 74 = 199. الناتج 199,83');
+mc(25,2,'قدّري ناتج الطرح لأقرب جزء من عشرة: $64,819 − 53,829$',['23','12','11','10,9'],2,'64,819 تقرّب إلى 64,8 و 53,829 تقرّب إلى 53,8. إذن 64,8 − 53,8 = 11');
+mc(26,5,'الأعداد التي يسهل التعامل معها ذهنيًا في المسألة تسمى:',['الأعداد المتناغمة','التقدير','التقريب','الموازنة'],0,'الأعداد المتناغمة مثل 400 و 4، لأن قسمتها ذهنيًا سهلة.');
+mc(27,4,'ناتج ضرب 14 × 100 =',['14000','140000','140','1400'],3,'نكتب 14 ونضيف صفرين: 1400');
+mc(28,4,'تقدير ناتج ضرب 42 × 16 بالتقريب لأقرب عشرة يساوي:',['500','800','400','600'],1,'40 × 20 = 800');
+mc(29,1,'يكتب الكسر العشري 0,023 على صورة كسر اعتيادي:',['[23/10]','[23/1]','[23/1000]','[23/100]'],2,'بعد الفاصلة 3 منازل، فالمقام 1 وأمامه 3 أصفار: 1000');
+mc(30,5,'أوجدي ناتج القسمة ذهنيًا: $270 ÷ 9$',['30','3','50','20'],0,'27 ÷ 9 = 3، ونضيف الصفر: 30');
+mc(31,0,'القيمة المنزلية للرقم الذي تحته خط $40_7_356138920$',['7000000','700000','7000000000','70000'],2,'على يمين 7 تسعة أرقام، فنكتب 7 وبعدها 9 أصفار.');
+mc(32,0,'الصيغة القياسية للعدد 14 مليونًا و 643 ألفًا و 176:',['14643177','14643176','14600176','104643176'],1,'نكتب الدورات بالترتيب: 14 ثم 643 ثم 176. وانتبهي لآخر رقم.');
+mc(33,0,'اسم منزلة الرقم الذي تحته خط $_3_4533465700$',['عشرات البلايين','آحاد البلايين','مئات الألوف','آحاد الألوف'],0,'العدد من 11 منزلة: 34 في دورة البلايين، و 3 في عشراتها.');
+mc(34,1,'الكسر [5/100] يمكن كتابته على صورة كسر عشري:',['0,0005','0,005','0,05','0,5'],2,'المقام 100 فيه صفران، فنحتاج منزلتين بعد الفاصلة: 0,05');
+mc(35,3,'ما خاصية الجمع المستعملة فيما يلي؟ $20 + 6 = 6 + 20$',['العنصر المحايد','التجميع','التوزيع','الإبدال'],3,'تغيّر ترتيب العددين فقط، وهذه خاصية الإبدال.');
+mc(36,3,'خاصية الضرب المستخدمة في $16 × 1 = 16$',['الإبدال','التوزيع','التجميع','العنصر المحايد'],3,'الضرب في 1 لا يغيّر العدد، فالواحد هو العنصر المحايد في الضرب.');
+mc(37,3,'ناتج $5 × (2 + 8)$',['50','60','90','40'],0,'2 + 8 = 10، ثم 5 × 10 = 50. وبالتوزيع: 10 + 40 = 50');
+mc(38,4,'قدّري ناتج ضرب 6 × 34 مستعملة التقريب:',['160','205','180','200'],2,'34 تقرّب إلى 30، إذن 6 × 30 = 180');
+mc(39,4,'أوجدي ناتج الضرب: $31 × 5$',['105','155','300','165'],1,'(30 × 5) + (1 × 5) = 150 + 5 = 155');
+mc(40,5,'أوجدي ناتج القسمة ذهنيًا: $2400 ÷ 300$',['80','8000','8','800'],2,'نحذف صفرين من كل عدد: 24 ÷ 3 = 8');
+mc(41,7,'يتكون من عدد وكسر، وهو عدد قيمته أكبر من الواحد:',['العدد الكسري','الكسر الاعتيادي','الكسر الفعلي','الكسر غير الفعلي'],0,'العدد الكسري مثل [1 2/4]: فيه عدد صحيح وكسر.');
+mc(42,6,'أوجدي قيمة العبارة س + 7 إذا كانت س = 2',['6','2','5','9'],3,'نضع 2 مكان س: 2 + 7 = 9');
+mc(43,1,'سمّي منزلة الرقم الذي تحته خط: $63,4_7_$',['جزء من مئة','عشرات','جزء من عشرة','آحاد'],0,'المنزلة الأولى بعد الفاصلة أجزاء العشرة، والثانية أجزاء المئة.');
+mc(44,0,'رتّبي الأعداد من الأصغر إلى الأكبر: $45 ، 32 ، 29 ، 30$',['45 ، 32 ، 29 ، 30','29 ، 30 ، 32 ، 45','30 ، 32 ، 45 ، 29','29 ، 32 ، 30 ، 45'],1,'الأصغر 29، ثم 30، ثم 32، والأكبر 45');
+mc(45,1,'قارني بين العددين: $2,800 ○ 2,8$',['{≥}','{<}','{=}','{>}'],2,'الأصفار في آخر الكسر العشري لا تغيّر قيمته، فهما متساويان.');
+mc(46,1,'العدد 19,4 بالصورة اللفظية:',['تسعة عشر وأربعة','تسعة عشر وأربعة من عشرة','تسعة عشر وأربعة من مئة','مئة وأربع وتسعون'],1,'4 في منزلة أجزاء العشرة، فنقول أربعة من عشرة.');
+mc(47,2,'ناتج جمع $6,32 + 1,46$',['7,74','7,78','8,15','8,700'],1,'32 + 46 = 78 جزءًا من مئة، و 6 + 1 = 7. الناتج 7,78');
+mc(48,2,'قرّبي إلى المنزلة التي تحتها خط: $_5_729$',['700','600','6000','5000'],2,'على يمين 5 الرقم 7، وهو أكبر من 5، فنزيد 1: 6000');
+mc(49,2,'قرّبي 8,17 إلى أقرب جزء من عشرة:',['8,17','8','9','8,2'],3,'على يمين 1 الرقم 7، فنزيد 1 ويصبح العدد 8,2');
+mc(50,6,'أوجدي قيمة 7أ إذا كانت أ = 3',['21','18','10','12'],0,'7أ تعني 7 × أ، أي 7 × 3 = 21');
+mc(51,7,'قرّبي الكسر إلى صفر أو نصف أو واحد: $[1/8]$',['صفر','1','2','[1/2]'],0,'البسط 1 صغير جدًا مقارنة بالمقام 8، فهو أقرب إلى الصفر.');
+mc(52,7,'اكتبي الكسر التالي على صورة عدد كسري: $[6/4]$',['[1 2/4]','[2/6]','[3/6]','[1 4/6]'],0,'6 ÷ 4 = 1 والباقي 2، إذن [1 2/4]');
+mc(53,7,'وزّع مدرس التربية الفنية 3 كيلوجرامات من الصلصال على أربعة طلاب بالتساوي، ما نصيب كل منهم؟',['[3/6]','[1/3]','[3/4]','[1/4]'],2,'3 ÷ 4 = [3/4]. الذي نوزّعه فوق، وعدد الطلاب تحت.');
+mc(54,7,'اكتبي العدد الكسري على صورة كسر غير فعلي: $[1 3/4]$',['[4/7]','[7/4]','[4/4]','[6/4]'],1,'1 × 4 + 3 = 7، والمقام يبقى 4: [7/4]');
+mc(55,7,'قارني بين العددين، واختاري الإشارة المناسبة: $[3 1/4] ○ [9/4]$',['{>}','{≥}','{<}','{=}'],2,'[9/4] = [2 1/4]، وهو أصغر من [3 1/4]. فتحة الإشارة جهة الأكبر، وهو هنا على اليمين.');
+mc(56,0,'اسم منزلة الرقم الذي تحته خط في العدد: $_5_7926458$',['مئات الملايين','ملايين','عشرات الملايين'],2,'العدد من 8 منازل: 57 في دورة الملايين، و 5 في عشراتها.');
+mc(57,0,'يكتب العدد (14 مليونًا و 286 ألفًا و 700) بالصيغة القياسية:',['70028614','14700286','14286700'],2,'نكتب الدورات بالترتيب: 14 ثم 286 ثم 700');
+mc(58,0,'قارني بين العددين، واختاري الإشارة المناسبة: $1900 ○ 3522$',['{>}','{=}','{<}'],0,'3 ألوف أكبر من ألف واحد، فالعدد 3522 أكبر. فتحة الإشارة جهته، وهو على اليسار.');
+mc(59,1,'يكتب الكسر [3/10] بصورة كسر عشري:',['10,3','0,3','0,03'],1,'المقام 10 فيه صفر واحد، فنحتاج منزلة واحدة بعد الفاصلة: 0,3');
+mc(60,1,'القيمة المنزلية للرقم الذي تحته خط هي: $6,_1_4$',['0,001','0,1','0,01'],1,'1 في أول منزلة بعد الفاصلة، أي جزء من عشرة = 0,1');
+mc(61,1,'قارني بين العددين، واختاري الإشارة المناسبة: $8,9 ○ 8,2$',['{>}','{=}','{<}'],2,'الآحاد متساوية، و 9 أجزاء من عشرة أكبر من 2. فتحة الإشارة جهة 8,9 على اليمين.');
+mc(62,2,'قرّبي الكسر العشري 28,6 إلى منزلة الآحاد:',['28,5','29','28'],1,'على يمين الآحاد الرقم 6، وهو أكبر من 5، فنزيد 1: 29');
+mc(63,1,'يكتب العدد (13 و 9 أعشار) بالصيغة القياسية:',['9,13','13,9','913'],1,'13 عدد صحيح قبل الفاصلة، و 9 أعشار بعدها: 13,9');
+
+const COLB=[['[1/2]','0','[17/3]','68','[1/4]'],['100','3','3500000','4','500']];
+mt(1,0,7,'يُكتب العدد الكسري [5 2/3] على صورة كسر غير فعلي:',2,'5 × 3 + 2 = 17، إذن [17/3]');
+mt(2,0,7,'يُقرّب الكسر [8/16] إلى:',0,'8 نصف 16، إذن [1/2]');
+mt(3,0,3,'العدد المفقود في 78 + □ = 68 + 78 هو:',3,'خاصية الإبدال: العددان نفسهما بترتيب مختلف، فالمفقود 68');
+mt(4,0,3,'العنصر المحايد الجمعي هو:',1,'جمع الصفر لا يغيّر العدد.');
+mt(5,0,7,'إذا اقتسم أربعة إخوة قطعة أرض بالتساوي فإن نصيب كل واحد منهم يساوي:',4,'1 ÷ 4 = [1/4]');
+mt(6,1,2,'التقدير الأفضل لناتج الطرح 598 − 103',4,'600 − 100 = 500');
+mt(7,1,2,'التقدير الأفضل لناتج جمع 2,65 + 0,766',3,'2,65 تقرّب إلى 3، و 0,766 تقرّب إلى 1. المجموع 4');
+mt(8,1,4,'ناتج الضرب ذهنيًا: 5000 × 700 =',2,'5 × 7 = 35، ثم نضيف 5 أصفار: 3500000');
+mt(9,1,6,'ناتج العبارة: 15 − 3 × 4',1,'الضرب أولًا: 3 × 4 = 12، ثم 15 − 12 = 3');
+mt(10,1,5,'تقدير ناتج القسمة: 398 ÷ 4',0,'400 ÷ 4 = 100');
+
+tf(1,3,'$4167 × 0 = 4167$',0,'أي عدد مضروب في 0 يساوي 0. الذي يبقي العدد كما هو الضرب في 1.');
+tf(2,6,'9 مطروحة من عدد تساوي 12، وتكتب بالمعادلة: $9 = س − 12$',0,'المطروح هو 9، فالمعادلة الصحيحة: س − 9 = 12');
+tf(3,1,'40 + 1 + 0,5 + 0,06 تُقرأ: واحد وأربعون وستة وخمسون من مئة.',1,'المجموع 41,56، وقراءته صحيحة.');
+tf(4,6,'المتغير هو حرف أو رمز يمثل عددًا مجهولًا.',1,'مثل س في س + 9 = 17');
+tf(5,1,'اثنان وثلاثون وواحد وتسعون جزءًا من مئة يكتب في الصورة القياسية 32,91',1,'32 قبل الفاصلة، و 91 جزءًا من مئة بعدها.');
+tf(6,1,'العدد (5 + 70 + 300 + 0,3 + 0,09 + 0,008) مكتوب بالصيغة اللفظية.',0,'هذه الصيغة التحليلية، لأنها جمع قيم المنازل. اللفظية تكون بالكلمات.');
+tf(7,1,'الكسور العشرية المتكافئة هي الكسور العشرية التي لها القيمة نفسها.',1,'مثل 2,8 و 2,800');
+tf(8,4,'تقطع شاحنة 234 كيلومترًا في اليوم الواحد، فإنها تقطع 4680 كيلومترًا في 20 يومًا.',1,'234 × 2 = 468، ثم نضيف الصفر: 4680');
+tf(9,3,'خاصية الجمع المستعملة في 336 + 327 = 327 + 336 هي الإبدال.',1,'تغيّر ترتيب العددين فقط.');
+tf(10,3,'العنصر المحايد الضربي لجميع الأعداد هو الصفر.',0,'المحايد في الضرب هو 1، والصفر محايد في الجمع.');
+tf(11,1,'عند المقارنة بين الكسرين العشريين فإن $548,31 {>} 999,13$',1,'فتحة الإشارة جهة 999,13 وهو الأكبر، فالمقارنة صحيحة.');
+tf(12,1,'الأعداد 3,764 ، 309,864 ، 9,964 مرتبة ترتيبًا تنازليًا.',0,'التنازلي من الأكبر إلى الأصغر: 309,864 ثم 9,964 ثم 3,764');
+tf(13,2,'باستخدام خصائص الجمع فإن ناتج 3,8 + 71 + 7,11 = 91',0,'3,8 + 7,11 = 10,91، ثم 10,91 + 71 = 81,91');
+tf(14,3,'عند استعمال الموازنة لإيجاد ناتج الطرح $362 − 297$ نضيف 3 للعددين.',1,'365 − 300 = 65، وهو نفس ناتج 362 − 297');
+tf(15,4,'ثمن كل قصة مصورة 4 ريالات، فإن ثمن 5 ، 6 ، 7 صور على التوالي هي 15 ، 18 ، 21 ريالًا.',0,'نضرب في 4: 20 ثم 24 ثم 28 ريالًا.');
+tf(16,6,'9ن هي عبارة لـ (9 ضرب ن).',1,'العدد بجانب الحرف يعني الضرب.');
+tf(17,6,'قيمة العبارة الآتية تساوي 2: $5 × 12 − 2$',0,'الضرب أولًا: 5 × 12 = 60، ثم 60 − 2 = 58');
+tf(18,6,'حل المعادلة هـ + 8 = 15 هو: هـ = 5',0,'هـ = 15 − 8 = 7');
+tf(19,6,'حل المعادلة 3و = 27 هو: و = 9',1,'27 ÷ 3 = 9');
+
+/* fields: [label, accepted values...] */
+nm('1',6,'أكملي جدول الدالة. القاعدة: اطرحي 6 من س.',[['س = 15','9'],['س = 21','15']],'15 − 6 = 9، و 21 − 6 = 15');
+or('2',1,'رتّبي المشتريات من الأكثر إلى الأقل سعرًا (بالريال):',['الفستق 61,95','البندق 41,25','اللوز 66,5','الفول السوداني 56,3'],[2,0,3,1],'نقارن العدد الصحيح أولًا: 66 ثم 61 ثم 56 ثم 41');
+nm('3',3,'باستعمال خاصية التوزيع أوجدي الناتج: $5 × 17 = 5 × (10 + 7)$',[['5 × 10','50'],['5 × 7','35'],['الناتج','85']],'(5 × 10) + (5 × 7) = 50 + 35 = 85');
+nm('4a',2,'أوجدي ناتج الطرح: $V(14,81|−|10,26)$',[['الناتج','4,55']],'11 − 6 = 5 بعد الاستلاف، ثم 7 − 2 = 5، ثم 14 − 10 = 4. الناتج 4,55');
+nm('4b',2,'أوجدي ناتج الجمع: $1,64 + 3,008$',[['الناتج','4,648']],'نكمل المنزلة بصفر: 1,640 + 3,008 = 4,648');
+nm('4c',4,'أوجدي ناتج الضرب: $V(26|×|45)$',[['الناتج','1170']],'26 × 5 = 130، و 26 × 40 = 1040. المجموع 1170');
+nm('4d',5,'أوجدي ناتج القسمة: $L(4|652)$',[['الناتج','163']],'6 ÷ 4 = 1 والباقي 2، ثم 25 ÷ 4 = 6 والباقي 1، ثم 12 ÷ 4 = 3. الناتج 163');
+nm('5',5,'تحتاج الخيمة الواحدة إلى 12 عمودًا. كم خيمة يمكن نصبها باستعمال 200 عمود؟ فسّري الباقي.',[['عدد الخيام','16'],['الباقي من الأعمدة','8']],'200 ÷ 12 = 16 والباقي 8. ننصب 16 خيمة ويبقى 8 أعمدة لا تكفي لخيمة أخرى.');
+nm('a',5,'باع محمود 5 لعب مقابل 185 ريالًا. إذا كانت اللعب متساوية في الثمن، فما ثمن كل لعبة؟',[['ثمن اللعبة بالريال','37']],'185 ÷ 5 = 37 ريالًا');
+or('b1',1,'اكتبي العدد بالصيغة اللفظية (اضغطي الكلمات بالترتيب): $40 + 1 + 0,5 + 0,06$',['وستة وخمسون','من مئة','واحد وأربعون'],[2,0,1],'العدد 41,56: واحد وأربعون وستة وخمسون من مئة.');
+or('b2',0,'اكتبي العدد بالصيغة اللفظية (اضغطي الكلمات بالترتيب): $4211542165$',['وخمسمئة واثنان وأربعون ألفًا','أربعة بلايين','ومئة وخمسة وستون','ومئتان وأحد عشر مليونًا'],[1,3,0,2],'نقسمه إلى دورات: 4 بلايين، 211 مليونًا، 542 ألفًا، 165');
+nm('c',5,'إذا كان 56 ÷ 8 = 7 فإن: $5600 ÷ 800$',[['الناتج','7']],'نحذف صفرين من كل عدد: 56 ÷ 8 = 7');
+nm('d',3,'أوجدي ناتج الضرب ذهنيًا باستعمال خصائص الضرب: $36 × 5$',[['الناتج','180']],'(30 × 5) + (6 × 5) = 150 + 30 = 180');
+nm('h',5,'قدّري ناتج القسمة: $351 ÷ 3$',[['التقدير','120','100']],'360 ÷ 3 = 120 باستعمال أعداد متناغمة. ومن قدّرت 300 ÷ 3 = 100 فتقديرها مقبول أيضًا.');
+nm('w',6,'لدى فيصل 12 صورة من صوره وصور زملائه، وكان عدد صور زملائه مثلي عدد صوره، فما عدد صور فيصل؟',[['عدد صور فيصل','4']],'نرسم مخططًا: فيصل جزء واحد، وزملاؤه جزآن، المجموع 3 أجزاء. 12 ÷ 3 = 4');
+nm('q1',6,'حلي المعادلة وتحققي من صحة الحل: $س + 9 = 17$',[['س','8']],'س = 17 − 9 = 8. التحقق: 8 + 9 = 17');
+nm('q2',6,'حلي المعادلة وتحققي من صحة الحل: $5 = س − 8$',[['س','13']],'س = 5 + 8 = 13. التحقق: 13 − 8 = 5');
+nm('q3',6,'حلي المعادلة وتحققي من صحة الحل: $3ت = 18$',[['ت','6']],'ت = 18 ÷ 3 = 6. التحقق: 3 × 6 = 18');
+nm('q4',6,'حلي المعادلة وتحققي من صحة الحل: $6س = 24$',[['س','4']],'س = 24 ÷ 6 = 4. التحقق: 6 × 4 = 24');
+nm('r1',4,'أوجدي الناتج: $V(24|×|21)$',[['الناتج','504']],'24 × 1 = 24، و 24 × 20 = 480. المجموع 504');
+nm('r2',4,'أوجدي الناتج: $V(13|×|54)$',[['الناتج','702']],'13 × 4 = 52، و 13 × 50 = 650. المجموع 702');
+nm('r3',5,'أوجدي الناتج والباقي: $L(32|97)$',[['الناتج','3'],['الباقي','1']],'32 × 3 = 96، و 97 − 96 = 1');
+nm('r4',5,'أوجدي الناتج والباقي: $L(6|96)$',[['الناتج','16'],['الباقي','0']],'9 ÷ 6 = 1 والباقي 3، ثم 36 ÷ 6 = 6 والباقي 0. الناتج 16');
+nm('s1',4,'أوجدي الناتج ذهنيًا: $70 × 200$',[['الناتج','14000']],'7 × 2 = 14، ونضيف 3 أصفار: 14000');
+nm('s2',5,'أوجدي الناتج ذهنيًا: $800 ÷ 2$',[['الناتج','400']],'8 ÷ 2 = 4، ونضيف صفرين: 400');
+nm('s3',2,'أوجدي الناتج: $V(6,32|+|1,46)$',[['الناتج','7,78']],'2 + 6 = 8، و 3 + 4 = 7، و 6 + 1 = 7. الناتج 7,78');
+nm('s4',4,'أوجدي الناتج (سؤال الصفحة الأخيرة): $V(24|×|21)$',[['الناتج','504']],'24 × 1 = 24، و 24 × 20 = 480. المجموع 504');
+nm('s5',5,'أوجدي الناتج: $L(16|176)$',[['الناتج','11']],'17 ÷ 16 = 1 والباقي 1، ثم 16 ÷ 16 = 1. الناتج 11');
+nm('v',6,'أوجدي قيمة كل عبارة إذا كانت س = 5 ، ص = 6',[['س + 6','11'],['اطرحي ص من 19','13'],['7س','35'],['قسمة ص على 2','3']],'5 + 6 = 11، و 19 − 6 = 13، و 7 × 5 = 35، و 6 ÷ 2 = 3');
+nm('z',7,'أنتج أحد مصانع القماش [26/5] مليون متر مربع العام الماضي. اكتبي الكسر على صورة عدد كسري.',[['العدد الصحيح','5'],['البسط','1'],['المقام','5']],'26 ÷ 5 = 5 والباقي 1، إذن [5 1/5]');
+
+</script>
+<script>
+/* Why each choice is wrong, in the order of the choices; 0 marks the correct one (its reason is the question's x). */
+const R={
+1:['900 قيمة رقم في منزلة المئات، لكن 9 هنا أبعد بكثير.','هذه قيمة رقم في منزلة الملايين. عدّي الأرقام على يمين 9 مرة ثانية.',0,'هذه منزلة عشرات الألوف. على يمين 9 عشرة أرقام وليس أربعة.'],
+2:['0,56 تعني 56 من مئة، لكن المقام هنا 1000.','56 عدد صحيح، والكسر [56/1000] أصغر بكثير من الواحد.','5,6 أكبر من الواحد، والبسط هنا أصغر من المقام.',0],
+3:[0,'19 كبير. 10,08 تقرّب إلى 10 وليس أكثر.','11 صغير. جمعنا 10 مع 6 وليس مع 1.','13 صغير. تأكدي من تقريب 5,6 فهي تصير 6.'],
+4:['هذا ليس تقديرًا. قرّبي العددين أولًا ثم اضربي.',0,'كأنك ما ضربتِ في كل العشرات: 40 × 20 وليس أقل.','جربي 4 × 2 = 8 ثم أضيفي صفرين.'],
+5:['العنصر المحايد فيه ضرب في 1، ولا يوجد 1 هنا.','في الإبدال يتغير ترتيب الأعداد، وهنا الترتيب نفسه 7 ثم 100 ثم 6.',0,'التوزيع فيه جمع مع الضرب، وهنا ضرب فقط.'],
+6:['172 × 9 أكبر بكثير من 270.',0,'70 × 9 = 630 وليس 270.','100 × 9 = 900 وليس 270.'],
+7:['80 × 4 = 320، وهذا أكثر من 235 بكثير.','20 × 4 = 80 فقط، وهو قطع 235.',0,'30 × 4 = 120 فقط، وهو قطع 235.'],
+8:['هذا ناتج الجمع. استعملت من القماش، إذن نطرح.',0,'تحققي: 2,9 + 2,8 = 5,7 وليس 6,4','انتبهي للاستلاف: 4 أصغر من 8، فنستلف من الستة وتصير 5.'],
+9:['5978 فيه 4 منازل فقط، فهو أصغر.','قريب! لكن رقم المئات فيه 0، وفي 21305 رقم المئات 3، فهو أصغر.','6928 فيه 4 منازل فقط، فهو أصغر.',0],
+10:[0,'8 هو ناتج 10 − 2، والمطلوب قسمة.','6 × 2 = 12 وليس 10.','7 × 2 = 14 وليس 10.'],
+11:['تحققي: 3 + 2 = 5 وليس 6.','تحققي: 3 + 1 = 4 وليس 6.','تحققي: 3 + 4 = 7 وليس 6.',0],
+12:['3 موجود داخل القوس، لكن المطلوب قيمة العبارة كلها.','لو كانت 65 لكان داخل القوس أكبر من 16، وهو 12 فقط.',0,'8 صغير. بعد ما نحسب القوس نضرب في 4.'],
+13:[0,'[3 7/8] يساوي 3 × 8 + 7 = 31 ثمنًا، ونحن عندنا 29.','[2 1/8] يساوي 17 ثمنًا فقط.','[2 3/8] يساوي 19 ثمنًا فقط.'],
+14:['5 للقراءة وكرة القدم فقط، بدون الرحلات.',0,'4 للرحلات وكرة القدم فقط، بدون القراءة.','3 للقراءة والرحلات فقط، بدون كرة القدم.'],
+15:['هنا الفتحة جهة [9/4] وهو الأصغر. الفتحة تكون جهة الأكبر.',0,'هذه إشارة ضرب وليست إشارة مقارنة.','[9/4] = [2 1/4] و ليس [3 1/4]، فهما غير متساويين.'],
+16:['ناقص صفر. على يمين 7 خمسة أرقام وليس أربعة.',0,'هذا الرقم نفسه، والمطلوب قيمته في مكانه.','ناقص صفران. على يمين 7 خمسة أرقام وليس ثلاثة.'],
+17:['42 هو 32 وفيها عشرة زيادة. راجعي الجمع: 12 + 20.','12 هو 4 × 3 فقط، ونسيتِ 4 × 5.','نقص 10 عن الناتج. راجعي الجمع: 12 + 20.',0],
+18:['جمعنا الأرقام بدون منازلها. 5 هنا قيمته 50 وليس 5.','هذا تحليل العدد 457 وليس 54,7','تبدلت الأماكن: 4 هي الآحاد و 7 بعد الفاصلة.',0],
+19:['2734 أقرب إلى 3000 وليس 2000.',0,'4138 أقرب إلى 4000 وليس 5000.','قرّبي كل عدد وحده: 4000 و 3000 ثم اجمعي.'],
+20:['الناتج لا يكون أكبر من العدد الذي طرحنا منه.','ثلاث منازل بعد الفاصلة، والعددان فيهما منزلتان. وتحققي بالجمع.','تحققي بالجمع: 34,385 + 74,34 لا يعطي 125,87',0],
+21:['المتباينة تكون عندما لا تتساوى الكميتان.','عملية الجمع ليست مقارنة بين كميتين.','المتتابعة أعداد تمشي بنمط مثل 2 ، 4 ، 6',0],
+22:['العشرات فيها الرقم 3.','عشرات الألوف فيها الرقم 5. تحركي منزلة لليسار.',0,'المئات فيها الرقم 2.'],
+23:['هذا العدد فيه مليون واحد فقط، والمطلوب 12 مليونًا.',0,'دورة الألوف فيه 98، والمطلوب 324.','بدأ بـ 32 مليونًا، والمطلوب أن يبدأ بـ 12.'],
+24:['كبير جدًا. 125 + 74 قريب من 200.','كبير جدًا. تأكدي أن الفاصلة تحت الفاصلة.','كبير جدًا. قدّري أولًا: 125 + 75 = 200',0],
+25:['23 كبير. الفرق بين 64 و 53 قريب من 11.','12 أبعد من الناتج. قرّبي ثم اطرحي: 64,8 − 53,8',0,'قريب جدًا! لكن 64,8 − 53,8 يعطي 11 تمامًا.'],
+26:[0,'التقدير هو إيجاد جواب قريب، وليس اسم الأعداد نفسها.','التقريب هو تغيير العدد لأقرب عشرة أو مئة.','الموازنة هي إضافة أو طرح نفس العدد لتسهيل الحساب.'],
+27:['زاد صفر واحد. المئة فيها صفران فقط.','زاد صفران. المئة فيها صفران فقط.','هذا ناتج 14 × 10. المئة فيها صفران.',0],
+28:['جربي 40 × 20: أربعة ضرب اثنين يساوي 8 وليس 5.',0,'هذا 40 × 10، لكن 16 تقرّب إلى 20.','16 أقرب إلى 20 وليس 15.'],
+29:['المقام 10 يعطي منزلة واحدة: [23/10] = 2,3','[23/1] = 23 وهو عدد صحيح.',0,'المقام 100 يعطي منزلتين: 0,23'],
+30:[0,'نسيتِ الصفر: 3 × 9 = 27 وليس 270.','50 × 9 = 450 وليس 270.','20 × 9 = 180 وليس 270.'],
+31:['هذه آحاد الملايين. على يمين 7 تسعة أرقام وليس ستة.','هذه مئات الألوف. على يمين 7 تسعة أرقام.',0,'هذه عشرات الألوف. على يمين 7 تسعة أرقام.'],
+32:['قريب جدًا! لكن آخر رقم 7، والمطلوب ينتهي بـ 176.',0,'دورة الألوف فيه 600، والمطلوب 643.','هذا 104 ملايين، والمطلوب 14 مليونًا.'],
+33:[0,'آحاد البلايين فيها الرقم 4.','مئات الألوف فيها الرقم 4 الذي في الوسط. عدّي من اليمين.','آحاد الألوف فيها الرقم 5. عدّي من اليمين.'],
+34:['4 منازل بعد الفاصلة تعني مقامًا من 10000.','3 منازل بعد الفاصلة تعني المقام 1000.',0,'منزلة واحدة تعني المقام 10، والمقام هنا 100.'],
+35:['العنصر المحايد في الجمع هو 0، ولا يوجد صفر مجموع هنا.','التجميع يحتاج أقواسًا، ولا توجد أقواس.','التوزيع فيه ضرب وجمع، وهنا جمع فقط.',0],
+36:['الإبدال يغيّر ترتيب عددين على جهتي المساواة، وهنا لم يتغير ترتيب.','التوزيع فيه ضرب وجمع، وهنا ضرب فقط.','التجميع يحتاج أقواسًا، ولا توجد أقواس.',0],
+37:[0,'60 هو 5 × 12، لكن 2 + 8 = 10.','90 كبير. القوس يساوي 10 فقط.','40 هو 5 × 8 فقط، ونسيتِ 5 × 2.'],
+38:['160 ليس من مضاعفات 6. اضربي 6 × 30.','قريب من الناتج الدقيق 204، لكن المطلوب تقريب 34 أولًا.',0,'نقرّب 34 إلى 30، وليس الناتج.'],
+39:['نسيتِ جزءًا: 30 × 5 = 150 وليس 100.',0,'300 كبير: 30 × 5 = 150','165 هو 33 × 5.'],
+40:['80 × 300 = 24000، زاد صفر.','8000 كبير جدًا. نحذف صفرين من العددين.',0,'هذا ناتج 2400 ÷ 3. القسمة هنا على 300.'],
+41:[0,'الكسر الاعتيادي بسط ومقام فقط، بدون عدد صحيح.','الكسر الفعلي أصغر من الواحد.','الكسر غير الفعلي أكبر من الواحد أحيانًا، لكنه يُكتب بدون عدد صحيح.'],
+42:['تحققي: 2 + 7 أكبر من 7، فلا يمكن أن يكون 6.','2 هي قيمة س فقط، والمطلوب س + 7.','5 هو 7 − 2، والعملية هنا جمع.',0],
+43:[0,'العشرات فيها الرقم 6، وهي قبل الفاصلة.','جزء من عشرة هو الرقم 4، أول منزلة بعد الفاصلة.','الآحاد فيها الرقم 3، وهي قبل الفاصلة.'],
+44:['هذا ترتيب السؤال نفسه، ولم نرتّب بعد.',0,'بدأ بـ 30، لكن 29 أصغر منه.','32 جاء قبل 30، وهو أكبر منه.'],
+45:['لا نحتاج أكبر من أو يساوي، فالعددان متساويان تمامًا.','لا يوجد عدد أكبر. الصفران في الآخر لا يغيّران القيمة.',0,'لا يوجد عدد أكبر. 2,800 هي 2,8 نفسها.'],
+46:['ناقص! لازم نقول أربعة من كم؟',0,'أربعة من مئة تُكتب 0,04 وهنا 0,4','هذه قراءة 194 بدون فاصلة.'],
+47:['راجعي الجمع: 2 + 6 = 8 وليس 4.',0,'كبير. راجعي: 32 + 46 = 78','كبير. 6 + 1 = 7 ولا يوجد حمل.'],
+48:['700 قيمة الرقم 7، ونحن نقرّب إلى الألوف.','ناقص صفر. الرقم 5 في منزلة الألوف.',0,'الرقم على يمين 5 هو 7، وهو أكبر من 5، فلا نبقيها 5000.'],
+49:['هذا العدد نفسه، ولم نقرّبه.','8 تقريب إلى أقرب عدد صحيح، والمطلوب جزء من عشرة.','9 بعيد. حتى أقرب عدد صحيح هو 8.',0],
+50:[0,'18 هو 6 × 3، والعدد هنا 7.','10 هو 7 + 3، لكن 7أ تعني الضرب.','12 هو 4 × 3، والعدد هنا 7.'],
+51:[0,'1 يعني أن الكسر كامل تقريبًا، مثل [7/8].','2 ليس من الخيارات المطلوبة: صفر أو نصف أو واحد.','النصف هو [4/8]، و [1/8] أبعد عنه وأقرب إلى الصفر.'],
+52:[0,'[2/6] أصغر من الواحد، و [6/4] أكبر من الواحد.','[3/6] أصغر من الواحد، و [6/4] أكبر من الواحد.','قريب! لكن المقام يبقى 4 ولا يتغير، والباقي 2.'],
+53:['عدد الطلاب 4 فيكون هو المقام، وليس 6.','انقلب الكسر وتغيّر. المقسوم 3 فوق، والطلاب 4 تحت.',0,'هذا نصيب كل طالب لو كان الصلصال كيلو واحدًا فقط.'],
+54:['انقلب الكسر. المقام يبقى 4 تحت.',0,'[4/4] = 1 فقط، ونسيتِ [3/4].','4 + 3 = 7 وليس 6.'],
+55:['هنا الفتحة جهة [9/4] وهو الأصغر.','الفتحة جهة [9/4] وهو الأصغر، وليسا متساويين.',0,'[9/4] = [2 1/4] وليس [3 1/4].'],
+56:['مئات الملايين تحتاج 9 منازل، والعدد فيه 8.','آحاد الملايين فيها الرقم 7.',0],
+57:['انعكس الترتيب. نبدأ بالملايين 14.','تبدلت الألوف مع الآحاد. الألوف هي 286.',0],
+58:[0,'1900 لا يساوي 3522.','هنا الفتحة جهة 1900 وهو الأصغر.'],
+59:['10,3 أكبر من الواحد، والكسر [3/10] أصغر من الواحد.',0,'0,03 تعني 3 من مئة، والمقام هنا 10.'],
+60:['هذه ثالث منزلة بعد الفاصلة، والرقم 1 في الأولى.',0,'هذه ثاني منزلة بعد الفاصلة، وفيها الرقم 4.'],
+61:['هنا الفتحة جهة 8,2 وهو الأصغر.','جزء العشرة مختلف: 9 و 2، فليسا متساويين.',0],
+62:['المطلوب عدد صحيح بدون فاصلة.',0,'على يمين 8 الرقم 6، وهو أكبر من 5، فنزيد 1.'],
+63:['انعكس العدد. 13 هو العدد الصحيح قبل الفاصلة.',0,'نسيتِ الفاصلة وانعكس الترتيب.']};
+/* A nudge for written answers, shown after a wrong try (it does not give the answer away) */
+const H={e1:'ابدئي بالعدد س، ثم انقصي منه 6.',e2:'ابدئي بالأغلى: أي عدد صحيح قبل الفاصلة أكبر؟',e3:'احسبي كل ضرب وحده، ثم اجمعي الناتجين.',e4a:'الفاصلة تحت الفاصلة. وفي أجزاء المئة 1 أصغر من 6، فاستلفي.',e4b:'اكتبي 1,64 هكذا: 1,640 ثم اجمعي.',e4c:'اضربي 26 × 5، ثم 26 × 40، ثم اجمعي.',e4d:'ابدئي بالرقم 6: كم 4 فيها؟ ثم أنزلي الرقم التالي مع الباقي.',e5:'اقسمي 200 على 12. جربي 12 × 15 = 180 ثم أكملي.',ea:'الثمن متساوٍ، إذن اقسمي 185 على 5.',eb1:'ابدئي بالعدد الصحيح الذي قبل الفاصلة.',eb2:'ابدئي بأكبر دورة: البلايين، ثم الملايين، ثم الألوف.',ec:'احذفي صفرين من كل عدد وانظري للحقيقة المعطاة.',ed:'وزّعي 36 إلى 30 و 6 واضربي كل واحد في 5.',eh:'اختاري عددًا قريبًا من 351 يسهل قسمته على 3.',ew:'ارسمي: فيصل مربع واحد، وزملاؤه مربعان. كم مربعًا في 12؟',eq1:'العكس من الجمع هو الطرح.',eq2:'العكس من الطرح هو الجمع. ما العدد الذي إذا نقصنا منه 8 يبقى 5؟',eq3:'العكس من الضرب هو القسمة.',eq4:'العكس من الضرب هو القسمة.',er1:'اضربي 24 × 1 ثم 24 × 20 ثم اجمعي.',er2:'اضربي 13 × 4 ثم 13 × 50 ثم اجمعي.',er3:'كم مرة تدخل 32 في 97؟ جربي 32 × 3.',er4:'9 ÷ 6 = 1 والباقي 3، أنزلي 6 فتصير 36.',es1:'اضربي 7 × 2، ثم عدّي الأصفار في العددين.',es2:'8 ÷ 2 ثم أضيفي الصفرين.',es3:'الفاصلة تحت الفاصلة، واجمعي من اليمين.',es4:'اضربي 24 × 1 ثم 24 × 20 ثم اجمعي.',es5:'17 ÷ 16 = 1 والباقي 1، أنزلي 6 فتصير 16.',ev:'ضعي 5 مكان س و 6 مكان ص. و 7س تعني الضرب.',ez:'اقسمي 26 على 5: الناتج صحيح، والباقي بسط، والمقام لا يتغير.'};
+
+</script>
+<script>
+/* Hands-on part of each lesson. s = start state, r(state) = HTML, u(state, pressed value) = new state. */
+const W=(()=>{
+const NUM='491306200513', PL=['الآحاد','العشرات','المئات','آحاد الألوف','عشرات الألوف','مئات الألوف','آحاد الملايين','عشرات الملايين','مئات الملايين','آحاد البلايين','عشرات البلايين','مئات البلايين'];
+const say=t=>`<div class="say" role="status">${t}</div>`, b=(v,t,c='')=>`<button class="${c}" data-w="${v}">${t}</button>`;
+return[
+{t:'اضغطي أي رقم وشوفي منزلته وقيمته',s:1,u:(s,v)=>+v,r:s=>{const z=11-s;return`<table class="pv"><tr>${['بلايين','ملايين','ألوف','آحاد'].map(x=>`<th colspan="3">${x}</th>`).join('')}</tr><tr>${[...NUM].map((c,i)=>`<td class="${i===s?'h':''}"><button data-w="${i}" aria-label="الرقم ${c}">${c}</button></td>`).join('')}</tr></table>`+say(NUM[s]==='0'?`الصفر في منزلة ${PL[z]} يحجز المكان وقيمته 0`:`الرقم ${NUM[s]} في منزلة <b>${PL[z]}</b>، على يمينه ${z} من الأرقام، وقيمته <b>${NUM[s]+'0'.repeat(z)}</b>`)}},
+{t:'لوّني مربعات من المئة',s:37,u:(s,v)=>+v,r:s=>`<div class="hg">${Array.from({length:100},(_,i)=>`<button class="${i<s?'f':''}" data-w="${i+1}" aria-label="${i+1}"></button>`).join('')}</div>`+say(`لوّنتِ ${s} من 100 = [${s}/100] = <b>${s===100?'1':'0,'+String(s).padStart(2,'0')}</b>${s%10===0&&s<100?` وهي نفسها 0,${s/10}`:''}`)},
+{t:'غيّري الرقم الأخير وشوفي التقريب',s:7,u:(s,v)=>+v,r:s=>`<div class="big">8,1<u>${s}</u></div><div class="tiles c">${[0,1,2,3,4,5,6,7,8,9].map(i=>b(i,i,i===s?'sel':'')).join('')}</div>`+say(s>=5?`${s} يساوي 5 أو أكثر، فنزيد 1 على أجزاء العشرة: <b>8,2</b>`:`${s} أقل من 5، فتبقى أجزاء العشرة كما هي: <b>8,1</b>`)},
+{t:'اضغطي اسم الخاصية وشوفي ماذا يحدث',s:0,u:(s,v)=>+v,r:s=>{const a=[['الإبدال','20 + 6 = 6 + 20','تبدّلت الأماكن والناتج نفسه: 26'],['التجميع','(7 × 100) × 6 = 7 × (100 × 6)','الأعداد في مكانها، والأقواس هي التي تحركت'],['التوزيع','5 × (10 + 7) = (5 × 10) + (5 × 7)','الخمسة سلّمت على 10 وعلى 7'],['المحايد','8 + 0 = 8 ، 16 × 1 = 16','العدد بقي كما هو']];return`<div class="tiles c">${a.map((x,i)=>b(i,x[0],i===s?'sel':'')).join('')}</div><div class="big">${a[s][1]}</div>`+say(a[s][2])}},
+{t:'26 × 45: اضغطي كل مستطيل لتعرفي ناتجه',s:[],u:(s,v)=>s.includes(+v)?s:[...s,+v],r:s=>{const a=[[20,40],[6,40],[20,5],[6,5]];return`<div class="area">${a.map(([x,y],i)=>b(i,s.includes(i)?`<b>${x*y}</b>`:`${x} × ${y}`,s.includes(i)?'f':'')).join('')}</div>`+say(s.length<4?`باقي ${4-s.length} من المستطيلات`:'800 + 240 + 100 + 30 = <b>1170</b>، وهذا ناتج 26 × 45')}},
+{t:'وزّعي 14 نجمة على 4 صديقات بالتساوي',s:0,u:(s,v)=>v==='r'?0:Math.min(3,s+1),r:s=>`<div class="stars">${'★'.repeat(14-s*4)}</div><div class="kids">${['سارة','نورة','ريم','هند'].map(n=>`<div>${n}<span>${'★'.repeat(s)||'&nbsp;'}</span></div>`).join('')}</div><div class="tiles c">${s<3?b('n','أعطي كل واحدة نجمة','go'):b('r','من جديد')}</div>`+say(s<3?`بقي معك ${14-s*4} نجمة`:'14 ÷ 4 = <b>3 والباقي 2</b>. النجمتان لا تكفيان الأربع، لذلك هما الباقي')},
+{t:'15 − 3 × 4: اضغطي العملية التي نبدأ بها',s:0,u:(s,v)=>v==='r'?0:v==='x'?2:v==='m'?(s===2?3:1):s,r:s=>`<div class="big ops">${s<2?`15 ${b('m','−')} 3 ${b('x','×')} 4`:s===2?`15 ${b('m','−')} 12`:'3'}</div>`+say(['أي عملية لها الأولوية؟','لا، الطرح ينتظر. الضرب يسبق الجمع والطرح','صحيح! 3 × 4 = 12، والآن اضغطي الطرح','15 − 12 = <b>3</b> أحسنتِ!'][s])+(s===3?`<div class="tiles c">${b('r','من جديد')}</div>`:'')},
+{t:'اضغطي الأرباع ولوّنيها',s:6,u:(s,v)=>+v===s?s-1:+v,r:s=>`<div class="fb2">${[0,1,2].map(k=>`<div>${[1,2,3,4].map(i=>`<button class="${k*4+i<=s?'f':''}" data-w="${k*4+i}" aria-label="ربع"></button>`).join('')}</div>`).join('')}</div>`+say(s?`لوّنتِ ${s} أرباع = [${s}/4]`+(s<4?'، كسر فعلي أصغر من الواحد':s%4?` = <b>[${s/4|0} ${s%4}/4]</b>`:` = <b>${s/4}</b> صحيح`):'اضغطي أي ربع')}
+]})();
+
+</script>
+<script>
+/* The explanation Nawaf gives. One idea per slide:
+ t title, f what to say to her, v picture (HTML), play hands-on tool (play.js), s steps to uncover, w "why", m memory trick,
+ g do-it-together question {q,o,a,r reasons in option order}. bug = spot the mistake, back = she explains, rec = recall next time.
+ Examples here are new on purpose; the summary's own questions stay for the test. */
+const TEACH=(()=>{
+const bx=(a,c='')=>`<div class="bx ${c}">${a.map(x=>`<div>${x}</div>`).join('')}</div>`;
+const HILL=`<svg class="pic" viewBox="0 0 440 170" role="img" aria-label="تلة: من 0 إلى 4 ترجع للخلف، ومن 5 إلى 9 تكمل للأمام"><path d="M10 150Q120 150 220 34Q320 150 430 150z" fill="#1d4ed8"/><g font-family="Cairo,Arial" font-weight="900" font-size="19" text-anchor="middle" fill="currentColor">${[[404,128,0],[368,116,1],[334,96,2],[302,70,3],[268,42,4],[220,22,5],[172,42,6],[138,70,7],[106,96,8],[72,116,9]].map(([x,y,n])=>`<text x="${x}" y="${y}">${n}</text>`).join('')}<text x="372" y="166" font-size="14" fill="#fff">ترجع</text><text x="68" y="166" font-size="14" fill="#fff">تكمل</text></g></svg>`;
+const SCALE=(a,b)=>`<svg class="pic" viewBox="0 0 440 150" role="img" aria-label="ميزان متوازن"><path d="M220 40v84M160 126h120M70 40h300" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><path d="M20 78h120M300 78h120" stroke="#1d4ed8" stroke-width="8" stroke-linecap="round"/><path d="M80 40v36M360 40v36" stroke="currentColor" stroke-width="3"/><g font-family="Cairo,Arial" font-weight="900" font-size="24" text-anchor="middle" fill="currentColor"><text x="360" y="112">${a}</text><text x="80" y="112">${b}</text></g></svg>`;
+const bar=(n,f)=>`<div class="fb2"><div>${Array.from({length:n},(_,i)=>`<i class="${i<f?'f':''}"></i>`).join('')}</div></div>`;
+return[
+/* 1 */{ideas:[
+{t:'شارع الأعداد',f:'تخيلي العدد الكبير شارعًا فيه عمارات. كل عمارة فيها 3 شقق فقط: آحاد وعشرات ومئات.',play:1,
+ s:['نبدأ من اليمين ونفصل كل 3 أرقام: 63 | 481 | 205','نسمّي العمارات من اليمين: آحاد، ألوف، ملايين، بلايين','نقرأ من اليسار كل عمارة مع اسمها: 63 مليونًا، و 481 ألفًا، و 205'],
+ w:'لأن عقلنا يقرأ 3 أرقام بسهولة ولا يقرأ 12 رقمًا مرة واحدة. نقسم الصعب إلى قطع سهلة.',
+ m:'<b>أ</b>حمد <b>أ</b>كل <b>م</b>وزة <b>ب</b>اردة: <b>آ</b>حاد، <b>أ</b>لوف، <b>م</b>لايين، <b>ب</b>لايين',
+ g:{q:'ما اسم منزلة الرقم الذي تحته خط؟ $_6_3481205$',o:['عشرات الألوف','عشرات الملايين','آحاد الملايين'],a:1,r:['عمارة الألوف فيها 481. الرقم 6 في العمارة التي بعدها.','63 في عمارة الملايين، و 6 ساكن في شقة العشرات.','آحاد الملايين يسكنها الرقم 3.']}},
+{t:'الاسم أو القيمة؟',f:'الرقم مثل الطالبة، والمنزلة مثل الكرسي. نفس الطالبة تختلف قيمتها إذا غيّرت الكرسي.',v:bx(['5 في الآحاد = 5','5 في العشرات = 50','5 في المئات = 500']),
+ s:['العدد 8_5_2417 والمطلوب قيمة 5','نعد الأرقام التي على يمين 5: هي 2 و 4 و 1 و 7، أي 4 أرقام','نكتب 5 وبعدها 4 أصفار: 50000','لو كان السؤال «اسم المنزلة» نجاوب بالكلام: عشرات الألوف'],
+ w:'لأن كل خطوة لليسار تكبّر الرقم 10 مرات، يعني صفرًا جديدًا.',m:'«اسم» جوابه كلام، و«قيمة» جوابها عدد.',
+ g:{q:'ما القيمة المنزلية للرقم الذي تحته خط؟ $_6_3081$',o:['6000','60000','عشرات الألوف'],a:1,r:['ناقص صفر. على يمين 6 أربعة أرقام.','على يمين 6 أربعة أرقام، فنكتب 6 وبعدها 4 أصفار.','هذا اسم المنزلة، والسؤال عن القيمة.']}},
+{t:'من الكلام إلى الأرقام والعكس',f:'كل عمارة لازم يكون فيها 3 شقق. إذا فيه شقة فاضية نحط فيها صفرًا حارسًا.',
+ s:['المطلوب: 5 ملايين و 40 ألفًا و 7','عمارة الملايين: 5','عمارة الألوف: 40 تصير 040','عمارة الآحاد: 7 تصير 007','العدد: 5040007','والعكس بالكلام: خمسة ملايين وأربعون ألفًا وسبعة'],
+ w:'بدون الصفر الحارس يصير العدد 5407 ويضيع مكان الملايين. الصفر يحجز المكان.',m:'أول عمارة من اليسار حرة، والباقي لازم 3 أرقام.',
+ g:{q:'اكتبي بالأرقام: 3 ملايين و 25 ألفًا و 8',o:['3258','3025008','3025080'],a:1,r:['نسينا الأصفار الحارسة، فضاعت الملايين.','025 للألوف و 008 للآحاد. كل عمارة 3 أرقام.','هنا 80 وليس 8. الصفران يجون قبل 8.']}},
+{t:'المقارنة والترتيب',f:'الإشارة فم جائع، دائمًا يفتح جهة العدد الأكبر.',v:'<div class="big">4512 {>} 4521</div>',
+ s:['أعد المنازل أولًا: الأكثر منازل هو الأكبر. مثل 1000 أكبر من 999','إذا تساوت المنازل نقارن من اليسار: 4 و 4 متساويان، 5 و 5 متساويان','ثم 1 و 2: الرقم 2 أكبر، إذن 4521 هو الأكبر','الفم يفتح جهة 4521','للترتيب من الأصغر: نبحث عن أصغر واحد، نكتبه ونشطبه، ثم نكرر'],
+ w:'نبدأ من اليسار لأن هناك المنازل الغالية. 1000 ريال أهم من 9 ريالات.',m:'الفم المفتوح يأكل الأكبر.',
+ g:{q:'أي ترتيب صحيح من الأصغر إلى الأكبر؟',o:['61 ، 58 ، 85','58 ، 61 ، 85','85 ، 61 ، 58'],a:1,r:['58 أصغر من 61، فلازم يكون قبله.','نبدأ بالأصغر 58 ثم 61 ثم 85.','هذا من الأكبر إلى الأصغر.']}}],
+ bug:{q:'طالبة وجدت القيمة المنزلية للرقم 4 في 248913. أين أخطأت؟',l:['الرقم 4 في عمارة الألوف','على يمينه 4 أرقام: 8 ، 9 ، 1 ، 3','إذن قيمته 4000'],a:2,x:'على يمينه 4 أرقام، يعني 4 أصفار: 40000 وليس 4000'},
+ back:['ارسمي شارع الأعداد واكتبي أسماء العمارات','ما الفرق بين اسم المنزلة والقيمة المنزلية؟','ليش نحط صفرًا في الشقة الفاضية؟','إلى أي جهة يفتح الفم؟'],
+ rec:[['ما ترتيب العمارات من اليمين؟','آحاد، ألوف، ملايين، بلايين'],['قيمة 7 في 71520؟','70000'],['كم رقمًا في كل عمارة؟','3 أرقام']]},
+/* 2 */{ideas:[
+{t:'الريال والهللات',f:'الريال فيه 100 هللة. ما قبل الفاصلة ريالات، وما بعدها جزء من الريال.',play:1,
+ s:['0,25 يعني 25 هللة من 100','المنزلة الأولى بعد الفاصلة: أجزاء العشرة','المنزلة الثانية: أجزاء المئة','المنزلة الثالثة: أجزاء الألف','في 4,7_2_ الرقم 2 في أجزاء المئة، وقيمته 0,02'],
+ w:'لأننا نقسم الواحد إلى 10 قطع، ثم نقسم كل قطعة إلى 10، فتصير 100، ثم 1000.',m:'بعد الفاصلة: عشرة، مئة، ألف. ولا توجد «آحاد» بعد الفاصلة.',
+ g:{q:'ما قيمة الرقم الذي تحته خط؟ $9,_5_3$',o:['0,5','0,05','5'],a:0,r:['أول منزلة بعد الفاصلة هي أجزاء العشرة.','هذه ثاني منزلة، وفيها الرقم 3.','5 تكون قبل الفاصلة، وهنا بعدها.']}},
+{t:'من كسر إلى عشري والعكس',f:'عدّي أصفار المقام. نفس العدد منازل بعد الفاصلة.',
+ s:['[7/100]: المقام فيه صفران','نحتاج منزلتين بعد الفاصلة','7 رقم واحد، فنحط قبله صفرًا: 0,07','والعكس: 0,041 فيه 3 منازل، إذن المقام 1000: [41/1000]'],
+ w:'لأن 7 من 100 مثل 7 هللات، وليست 70 هللة. الصفر يحفظ المكان.',m:'أصفار تحت = منازل بعد الفاصلة.',
+ g:{q:'الكسر [9/1000] يساوي:',o:['0,9','0,09','0,009'],a:2,r:['منزلة واحدة تعني المقام 10.','منزلتان تعني المقام 100.','3 أصفار، إذن 3 منازل.']}},
+{t:'ثلاث ملابس للعدد',f:'العدد نفسه يلبس 3 ملابس: أرقام، وجمع، وكلام.',v:bx(['قياسية<br><b>26,38</b>','تحليلية<br><b>20 + 6 + 0,3 + 0,08</b>','لفظية<br><b>ستة وعشرون وثمانية وثلاثون من مئة</b>'],'col'),
+ s:['القياسية: العدد كما نكتبه دائمًا','التحليلية: نفك كل رقم بقيمته ونجمع','اللفظية: نقرأ ما قبل الفاصلة، ثم نقرأ ما بعدها ونقول من كم','منزلة واحدة: من عشرة (أعشار). منزلتان: من مئة. ثلاث: من ألف'],
+ w:'لازم نقول «من عشرة» أو «من مئة» لأن 5 من عشرة ليست مثل 5 من مئة.',m:'قياسية أرقام، تحليلية جمع، لفظية كلام.',
+ g:{q:'الصيغة التحليلية للعدد 35,6 هي:',o:['30 + 5 + 0,6','3 + 5 + 6','30 + 5 + 0,06'],a:0,r:['كل رقم بقيمته: 3 عشرات، و 5 آحاد، و 6 أعشار.','هنا جمعنا الأرقام بدون قيمها.','6 في أول منزلة، فهي 0,6 وليست 0,06.']}},
+{t:'من الأكبر؟',f:'لا تنخدعي بطول العدد بعد الفاصلة. ساوي المنازل بالأصفار ثم قارني.',v:bx(['3,7 = 3,70','3,65','70 هللة أكثر من 65'],'col'),
+ s:['نقارن العدد الصحيح أولًا: 3 و 3 متساويان','نكمل بالأصفار: 3,70 و 3,65','70 أكبر من 65، إذن 3,7 أكبر','الصفر في آخر العدد لا يغيّر شيئًا: 5,4 = 5,400 وتسمى كسورًا متكافئة','تنازلي: ننزل الدرج من الكبير إلى الصغير. تصاعدي: نصعد من الصغير إلى الكبير'],
+ w:'لأن 5,4 ريال هي نفسها 5,40 ريال: خمسة ريالات وأربعون هللة.',m:'طوّلي القصير بالأصفار ثم قارني.',
+ g:{q:'أي عدد هو الأكبر؟',o:['0,45','0,5','0,09'],a:1,r:['45 هللة، و 0,5 هي 50 هللة.','0,5 = 0,50 يعني 50 هللة، وهي الأكثر.','9 هللات فقط.']}}],
+ bug:{q:'طالبة قارنت بين 0,3 و 0,15. أين أخطأت؟',l:['العدد الصحيح في الاثنين 0','15 أكبر من 3','إذن 0,15 أكبر من 0,3'],a:1,x:'لا نقارن 15 مع 3. نساوي المنازل: 0,3 = 0,30، و 30 أكبر من 15، إذن 0,3 أكبر'},
+ back:['كم هللة في 0,07 ريال؟ وليش ليست 70؟','قولي عددًا بالملابس الثلاث','ليش 6,2 هي نفسها 6,200؟','ما معنى تنازلي؟'],
+ rec:[['اكتبي [3/100] كسرًا عشريًا','0,03'],['أيهما أكبر 0,6 أو 0,58؟','0,6 لأنها 0,60'],['ما الصيغة التي فيها جمع؟','التحليلية']]},
+/* 3 */{ideas:[
+{t:'تلة التقريب',f:'الرقم كرة على تلة. من 0 إلى 4 تتدحرج للخلف، ومن 5 إلى 9 تكمل للأمام.',v:HILL,play:1,
+ s:['المطلوب: قرّبي _3_468 إلى أقرب ألف','نحط خطًا تحت المنزلة المطلوبة: 3','نشوف جارها على اليمين فقط: 4','4 ترجع للخلف، فيبقى 3','كل ما بعدها يصير أصفارًا: 3000'],
+ w:'لأن 3468 أقرب إلى 3000 من 4000. النصف هو 3500، وهي ما وصلت له.',m:'خمسة وفوق نزيد فوق، أربعة وتحت نبقى تحت.',
+ g:{q:'قرّبي 7,64 إلى أقرب جزء من عشرة:',o:['7,7','7,6','8'],a:1,r:['الجار 4 يرجع للخلف، فلا نزيد.','6 جارها 4، فتبقى 6.','8 تقريب إلى أقرب عدد صحيح.']}},
+{t:'قدّري: قرّبي أولًا ثم احسبي',f:'التقدير جواب سريع قريب، مثل ما نحسب السلة قبل ما نوصل للكاشير.',
+ s:['قدّري 47,9 + 21,3 إلى أقرب عدد صحيح','47,9 تصير 48، و 21,3 تصير 21','48 + 21 = 69','وإلى أقرب ألف: 6210 + 1850 تصير 6000 + 2000 = 8000'],
+ w:'نقرّب قبل الحساب، لأن الفائدة أن نحسب أعدادًا سهلة في رؤوسنا.',m:'قرّبي، ثم احسبي. لا تعكسي.',
+ g:{q:'أفضل تقدير لناتج 702 − 198 هو:',o:['600','504','500'],a:2,r:['198 أقرب إلى 200 وليس 100.','هذا الناتج الدقيق، وليس التقدير.','700 − 200 = 500']}},
+{t:'أزرار القميص',f:'الفواصل مثل أزرار القميص، لازم زر تحت زر.',v:'<div class="big">V(2,500|+|1,375)</div>',
+ s:['المطلوب: 2,5 + 1,375','نكتب الفاصلة تحت الفاصلة','نكمل الفراغ بالأصفار: 2,500','نجمع من اليمين: 0 + 5 = 5، ثم 0 + 7 = 7، ثم 5 + 3 = 8','ننزل الفاصلة في مكانها: 3,875'],
+ w:'حتى نجمع أعشارًا مع أعشار. ما نجمع ريالات مع هللات.',m:'زر تحت زر، والفاضي نكمله بصفر.',
+ g:{q:'ناتج 4,2 + 3,15',o:['7,35','3,57','7,17'],a:0,r:['4,20 + 3,15 = 7,35','هنا الفواصل ليست تحت بعضها.','جمعنا 2 مع 15 كأنها نفس المنزلة. 0,2 هي 0,20.']}},
+{t:'الطرح والاستلاف',f:'إذا العدد فوق أصغر، نروح للجار ونستلف منه عشرة.',v:'<div class="big">V(9,3|−|4,7)</div>',
+ s:['3 ناقص 7 ما يصير','نستلف من 9 فتصير 8، و 3 تصير 13','13 − 7 = 6','8 − 4 = 4','الناتج 4,6. نتحقق بالجمع: 4,6 + 4,7 = 9,3'],
+ w:'الواحد الصحيح فيه 10 أعشار، لذلك لما نستلف واحدًا نأخذ 10.',m:'كلمة «كم بقي» أو «كم الفرق» تعني طرح.',
+ g:{q:'مع ليلى 8,2 ريال، صرفت 3,5 ريال. كم بقي معها؟',o:['5,3','11,7','4,7'],a:2,r:['هنا طرحنا 5 − 2 بالعكس بدون استلاف.','هذا جمع، و«كم بقي» تعني طرح.','12 − 5 = 7، ثم 7 − 3 = 4']}}],
+ bug:{q:'طالبة حسبت 2,5 + 1,37. أين أخطأت؟',l:['كتبت الأعداد فوق بعض','وضعت 5 فوق 7 لأنهما آخر رقمين','جمعت: 7 + 5 = 12'],a:1,x:'الـ 5 أعشار والـ 7 أجزاء مئة. نكتب 2,50 + 1,37 = 3,87'},
+ back:['ارسمي التلة وقرّبي 6,38 إلى أقرب جزء من عشرة','ليش نكمل الأصفار قبل الجمع؟','لما نستلف واحدًا، ليش نأخذ عشرة؟'],
+ rec:[['قرّبي 5,72 إلى أقرب عدد صحيح','6'],['0,8 + 0,15 = ؟','0,95'],['«كم بقي» أي عملية؟','الطرح']]},
+/* 4 */{ideas:[
+{t:'تبديل الكراسي وتغيير الأصحاب',f:'الإبدال: بنتان تبدلتا الكراسي. التجميع: البنات في كراسيهن، لكن تغيّر من تمسك يد من.',play:1,
+ s:['9 + 4 = 4 + 9 تغيّر الترتيب: إبدال','(3 + 5) + 2 = 3 + (5 + 2) تحركت الأقواس فقط: تجميع','نفس الشيء في الضرب','العدد المفقود في 45 + □ = 12 + 45 هو 12، لأن الناس نفسهم وتبدلت أماكنهم'],
+ w:'نستعملها لتسهيل الحساب: 25 × 7 × 4 نبدّل ونضرب 25 × 4 = 100 أولًا.',m:'إبدال = تبدّل المكان. تجميع = تحرّك القوس.',
+ g:{q:'ما الخاصية؟ $(2 × 9) × 5 = 2 × (9 × 5)$',o:['الإبدال','التجميع','التوزيع'],a:1,r:['الأعداد بنفس الترتيب 2 ، 9 ، 5 ولم تتبدل.','القوس هو الذي تحرك.','التوزيع فيه جمع مع الضرب.']}},
+{t:'المرآة والصفر الجوعان',f:'المحايد مثل المرآة: تقف أمامه وتشوف نفسك، ما تتغير.',v:bx(['7 + 0 = 7<br>مرآة الجمع: 0','7 × 1 = 7<br>مرآة الضرب: 1','7 × 0 = 0<br>صفر الضرب يأكل كل شيء']),
+ s:['في الجمع: زيادة 0 لا تغيّر شيئًا، فالمحايد 0','في الضرب: مرة واحدة من العدد هي العدد، فالمحايد 1','أي عدد × 0 يصير 0 مهما كان كبيرًا'],
+ w:'7 × 0 معناها 7 أكياس وكل كيس فاضي. كم حلاوة؟ ولا شيء.',m:'جمع 0، ضرب 1، والعدد يبقى نفسه.',
+ g:{q:'523 × 1 = ؟',o:['0','523','524'],a:1,r:['هذا لو ضربنا في 0.','الواحد مرآة الضرب.','هذا جمع 1 وليس ضربًا.']}},
+{t:'التوزيع: ساعي البريد',f:'العدد خارج القوس ساعي بريد، لازم يسلّم كل بيت داخل القوس، ما ينسى أحدًا.',v:'<div class="big">6 × (10 + 4) = (6 × 10) + (6 × 4)</div>',
+ s:['المطلوب 6 × 14 ذهنيًا','نفك 14 إلى 10 + 4','الستة تسلّم على 10: 6 × 10 = 60','الستة تسلّم على 4: 6 × 4 = 24','نجمع: 60 + 24 = 84','إذا كُتب 6 (10 + 4) بدون إشارة، فمعناها ضرب'],
+ w:'6 أكياس في كل كيس 10 برتقالات و 4 تفاحات. نحسب البرتقال وحده والتفاح وحده ثم نجمع.',m:'ساعي البريد يزور كل البيوت.',
+ g:{q:'3 × (4 + 6) تساوي:',o:['(3 × 4) + 6','(3 × 4) + (3 × 6)','3 + 4 + 6'],a:1,r:['نسي الساعي البيت الثاني، وهو 6.','زار البيتين: 12 + 18 = 30','ضاع الضرب.']}},
+{t:'الموازنة في الطرح',f:'الفرق مثل المسافة بينك وبين أختك. إذا مشيتما خطوتين معًا، المسافة ما تتغير.',
+ s:['المطلوب 431 − 198','198 قريب من 200، ينقصه 2','نضيف 2 للعددين: 433 − 200','الناتج 233 بدون استلاف'],
+ w:'زدنا الاثنين نفس العدد، فالفرق بينهما بقي كما هو. ونختار الزيادة التي تجعل العدد الثاني سهلًا.',m:'في الطرح: زيدي الاثنين مثل بعض.',
+ g:{q:'لحساب 503 − 296 بسهولة، نضيف للعددين:',o:['4','3','6'],a:0,r:['296 + 4 = 300، فتصير 507 − 300 = 207','296 + 3 = 299، ما زال صعبًا.','296 + 6 = 302، ليس عددًا سهلًا.']}}],
+ bug:{q:'طالبة حسبت 8 × (10 + 3). أين أخطأت؟',l:['8 × 10 = 80','ثم أضافت 3 مباشرة','80 + 3 = 83'],a:1,x:'الساعي نسي البيت الثاني: 8 × 3 = 24، إذن 80 + 24 = 104'},
+ back:['كيف تفرّقين بين الإبدال والتجميع؟','ليش 9 × 0 ليست 9؟','احسبي 7 × 13 مثل ساعي البريد','ليش نزيد العددين معًا في الموازنة؟'],
+ rec:[['المحايد في الضرب؟','1'],['المحايد في الجمع؟','0'],['5 × 16 بالتوزيع؟','50 + 30 = 80']]},
+/* 5 */{ideas:[
+{t:'خبّي الأصفار ثم رجّعيها',f:'نخبّي الأصفار في الجيب، نضرب الأرقام السهلة، ثم نرجع كل الأصفار.',
+ s:['60 × 300','نخبّي 3 أصفار: صفر من 60 وصفران من 300','6 × 3 = 18','نرجع الأصفار الثلاثة: 18000'],
+ w:'60 هي 6 × 10، و 300 هي 3 × 100. فنضرب 18 في 1000.',m:'عدّي أصفار الجيب قبل وبعد.',
+ g:{q:'40 × 500 = ؟',o:['2000','20000','200000'],a:1,r:['انتبهي: 4 × 5 = 20 فيها صفر من عندها، ثم نرجع 3 أصفار من الجيب.','20 ثم 3 أصفار: 20000','زاد صفر.']}},
+{t:'التقدير في الضرب',f:'نقرّب كل عدد إلى أقرب عشرة، ثم نستعمل حيلة الأصفار.',
+ s:['قدّري 38 × 21','38 تقرّب إلى 40','21 تقرّب إلى 20','40 × 20 = 800'],
+ w:'لنتأكد هل جوابنا معقول. لو طلع الناتج 80 نعرف أن فيه خطأ.',m:'عدد من رقم واحد لا نقرّبه، يكفي نقرّب الكبير.',
+ g:{q:'قدّري 7 × 52',o:['350','364','420'],a:0,r:['52 تقرّب إلى 50، و 7 × 50 = 350','هذا الناتج الدقيق.','52 أقرب إلى 50 وليس 60.']}},
+{t:'الضرب مساحة مستطيل',f:'نقطع المستطيل الكبير إلى 4 قطع سهلة ونحسب كل قطعة.',play:1,
+ s:['نفك 26 إلى 20 و 6، ونفك 45 إلى 40 و 5','كل قطعة ضرب سهل','نجمع القطع الأربع'],
+ w:'هذا هو سر الضرب العمودي. السطران هما نفس القطع لكن مكتوبة مختصرة.',
+ g:{q:'لو حسبنا 14 × 23 بالقطع، أي قطعة ناقصة؟ 200 و 80 و 30 و ...',o:['7','12','43'],a:1,r:['7 هي 4 + 3، والقطعة ضرب.','4 × 3 = 12، والمجموع 322','المطلوب آحاد في آحاد فقط.']}},
+{t:'الضرب العمودي',f:'سطر للآحاد وسطر للعشرات. والسطر الثاني يلبس صفرًا قبل ما يبدأ.',v:'<div class="big">V(14|×|23)</div>',
+ s:['نضرب في الآحاد: 14 × 3 = 42','السطر الثاني: نكتب صفرًا أولًا','نضرب في العشرات: 14 × 2 = 28، فتصير 280','نجمع السطرين: 42 + 280 = 322'],
+ w:'لأن 2 هنا ليست 2، هي 20. الصفر يذكّرنا أننا نضرب في عشرات.',m:'السطر الثاني يلبس الصفر.',
+ g:{q:'32 × 15 = ؟',o:['192','480','470'],a:1,r:['نسينا الصفر في السطر الثاني: 160 + 32.','32 × 5 = 160، و 32 × 10 = 320، المجموع 480','راجعي الجمع: 160 + 320 = 480']}},
+{t:'متى نضرب؟',f:'إذا تكررت نفس الكمية، نضرب.',v:bx(['1 قلم<br>3 ريالات','2 قلم<br>6 ريالات','3 أقلام<br>9 ريالات','4 أقلام<br>12 ريالًا']),
+ s:['كلمة «كل» أو «الواحد» مع عدد مرات = ضرب','سيارة تقطع 120 كيلومترًا كل يوم، في 30 يومًا: 120 × 30','12 × 3 = 36، نرجع صفرين: 3600','في الجدول نضرب كل عدد في ثمن الواحد'],
+ w:'الضرب جمع متكرر: 3 + 3 + 3 + 3 = 4 × 3',m:'«كل» + «كم مرة» = ضرب.',
+ g:{q:'ثمن الدفتر 6 ريالات. ثمن 4 ثم 5 دفاتر؟',o:['24 ثم 30','10 ثم 11','24 ثم 25'],a:0,r:['4 × 6 = 24، و 5 × 6 = 30','هنا جمعنا ولم نضرب.','كل دفتر جديد يزيد 6 وليس 1.']}}],
+ bug:{q:'طالبة حسبت 31 × 12. أين أخطأت؟',l:['31 × 2 = 62','السطر الثاني: 31 × 1 = 31','62 + 31 = 93'],a:1,x:'السطر الثاني يلبس صفرًا: 310. إذن 62 + 310 = 372'},
+ back:['احسبي 80 × 400 واشرحي أين راحت الأصفار','ليش السطر الثاني فيه صفر؟','ألّفي مسألة فيها كلمة «كل» وحليها'],
+ rec:[['30 × 70 = ؟','2100'],['قدّري 19 × 41','20 × 40 = 800'],['ماذا يلبس السطر الثاني؟','صفرًا']]},
+/* 6 */{ideas:[
+{t:'القسمة توزيع عادل',f:'نوزّع بالتساوي، واللي ما يكفي الجميع نسميه الباقي.',play:1,
+ s:['المقسوم: الشيء الذي نوزّعه، وهو 14','المقسوم عليه: على كم، وهو 4','الناتج: نصيب كل واحدة 3','الباقي: 2، ولازم يكون أصغر من 4'],
+ w:'لو كان الباقي 4 أو أكثر، نقدر نوزّع مرة ثانية.',m:'الباقي أصغر من المقسوم عليه دائمًا.',
+ g:{q:'اشترينا 4 كرات متساوية الثمن بـ 48 ريالًا. ثمن الكرة؟',o:['12 ريالًا','44 ريالًا','192 ريالًا'],a:0,r:['48 ÷ 4 = 12','هذا طرح، والمطلوب توزيع الثمن.','هذا ضرب. ثمن الواحدة أقل من الكل.']}},
+{t:'القسمة الذهنية',f:'ابحثي عن حقيقة تعرفينها، ثم انظري للأصفار.',
+ s:['350 ÷ 7: أعرف 35 ÷ 7 = 5، ونرجع الصفر: 50','4200 ÷ 600: نشطب صفرين من هنا وصفرين من هنا','تصير 42 ÷ 6 = 7'],
+ w:'42 مئة توزّع على 6 مئات، مثل 42 على 6 بالضبط.',m:'نشطب أصفارًا متساوية من الطرفين.',
+ g:{q:'3600 ÷ 900 = ؟',o:['40','4','400'],a:1,r:['شطبنا صفرين من كل عدد، فلا يبقى صفر.','36 ÷ 9 = 4','الشطب لازم من الطرفين.']}},
+{t:'الأعداد المتناغمة',f:'أعداد أصحاب، قسمتها سهلة وما فيها باقي.',
+ s:['قدّري 298 ÷ 5','نبحث عن عدد قريب من 298 صاحب للـ 5: هو 300','300 ÷ 5 = 60','كلمة «تقريبًا» أو «قدّري» تعني استعملي المتناغمة'],
+ w:'نغيّر العدد قليلًا ليصير سهلًا، ولا يضر لأن المطلوب جواب تقريبي.',m:'متناغمة = أصحاب يسهل قسمتهم ذهنيًا.',
+ g:{q:'أفضل تقدير لـ 322 ÷ 8',o:['322 نتركها كما هي','320 ÷ 8 = 40','400 ÷ 8 = 50'],a:1,r:['ليست سهلة ذهنيًا.','320 قريبة جدًا وهي صاحبة 8.','سهلة، لكن 400 بعيدة عن 322.']}},
+{t:'القسمة الطويلة',f:'أربع خطوات تتكرر: اقسمي، اضربي، اطرحي، نزّلي.',v:'<div class="big">L(3|738)</div>',
+ s:['7 ÷ 3 = 2، نضرب 2 × 3 = 6، نطرح 7 − 6 = 1','ننزّل 3 بجانب 1 فتصير 13','13 ÷ 3 = 4، نضرب 12، نطرح: الباقي 1','ننزّل 8 فتصير 18','18 ÷ 3 = 6 والباقي 0. الناتج 246'],
+ w:'نوزّع المئات أولًا، واللي يبقى نفكّه عشرات ونوزّعه، ثم آحاد.',m:'<b>ق</b>طة <b>ض</b>حكت <b>ط</b>ارت <b>ن</b>طّت: <b>ق</b>سمة، <b>ض</b>رب، <b>ط</b>رح، <b>ن</b>زول',
+ g:{q:'84 ÷ 6 = ؟',o:['14','12','13'],a:0,r:['8 ÷ 6 = 1 والباقي 2، ثم 24 ÷ 6 = 4','12 × 6 = 72، ناقص.','13 × 6 = 78، ناقص.']}},
+{t:'القسمة على رقمين ومعنى الباقي',f:'نجرّب بالضرب: كم مرة يدخل العدد؟ ثم نسأل: ماذا يعني الباقي في القصة؟',v:'<div class="big">L(24|75)</div>',
+ s:['24 قريبة من 25، و 75 فيها 25 ثلاث مرات. نجرّب 3','24 × 3 = 72 وهي أقل من 75، ممتاز','75 − 72 = 3، إذن الناتج 3 والباقي 3','نتحقق: 24 × 3 + 3 = 75','في 187 ÷ 17: 18 ÷ 17 = 1 والباقي 1، ننزّل 7 فتصير 17 ÷ 17 = 1، الناتج 11'],
+ w:'التجربة أسرع، لأننا لا نحفظ جدول 24.',m:'التحقق: الناتج × المقسوم عليه + الباقي = المقسوم.',
+ g:{q:'50 طالبة، وكل حافلة تتسع لـ 16. كم حافلة تمتلئ وكم يبقى؟',o:['3 ويبقى 2','4 ويبقى 0','2 ويبقى 18'],a:0,r:['16 × 3 = 48، و 50 − 48 = 2','16 × 4 = 64، أكثر من 50.','18 أكبر من 16، يعني تمتلئ حافلة ثالثة.']}}],
+ bug:{q:'طالبة حسبت 23 ÷ 4. أين أخطأت؟',l:['4 × 4 = 16','23 − 16 = 7','الناتج 4 والباقي 7'],a:2,x:'الباقي 7 أكبر من 4، يعني نقدر نوزّع مرة ثانية: الناتج 5 والباقي 3'},
+ back:['احسبي 96 ÷ 4 وقولي مع كل خطوة: قطة ضحكت طارت نطّت','ليش الباقي لازم أصغر من المقسوم عليه؟','كيف تتأكدين من الحل؟','لو عندك 65 حلاوة وفي كل علبة 12، كم علبة وكم يبقى؟ (5 ويبقى 5)'],
+ rec:[['خطوات القسمة الأربع؟','اقسمي، اضربي، اطرحي، نزّلي'],['6300 ÷ 700 = ؟','9'],['هل يصير الباقي 5 لما نقسم على 4؟','لا، لازم أصغر من 4']]},
+/* 7 */{ideas:[
+{t:'صندوق المفاجآت',f:'الحرف صندوق مغلق فيه عدد. إذا قالوا كم داخله، نفتحه ونحط العدد مكانه.',v:bx(['س = 4','س + 3<br><b>4 + 3 = 7</b>','5س<br><b>5 × 4 = 20</b>']),
+ s:['المتغير: حرف أو رمز يمثل عددًا مجهولًا','عدد ملتصق بالحرف يعني ضرب: 5س هي 5 × س','«قسمة ك على 3» تعني ك ÷ 3','«اطرحي ب من ل» تعني ل − ب: الذي بعد «من» يُكتب أولًا'],
+ w:'كتبوا 5س بدون إشارة × حتى لا تختلط الإشارة مع الحرف.',m:'ملتصقين = ضرب. و«من» نبدأ به.',
+ g:{q:'إذا كانت م = 2، فما قيمة 8م؟',o:['10','82','16'],a:2,r:['هذا جمع. الملتصق يعني ضرب.','لا نكتبهم جنب بعض، نضرب.','8 × 2 = 16']}},
+{t:'من أولًا؟',f:'الأقواس ملكة تدخل أولًا، ثم الضرب والقسمة، ثم الجمع والطرح.',play:1,
+ s:['2 × (9 − 4): الملكة أولًا 9 − 4 = 5، ثم 2 × 5 = 10','18 − 2 × 6: الضرب أولًا 12، ثم 18 − 12 = 6','6 × 3 − 4: الضرب 18، ثم 14'],
+ w:'اتفق العالم كله على ترتيب واحد حتى يطلع للجميع نفس الجواب.',m:'<b>ق</b>وس، <b>ض</b>رب وقسمة، <b>ج</b>مع وطرح.',
+ g:{q:'20 − 2 × 6 = ؟',o:['108','8','12'],a:1,r:['طرحنا أولًا: 18 × 6. الضرب يسبق الطرح.','2 × 6 = 12، ثم 20 − 12 = 8','12 هو ناتج الضرب فقط، باقي الطرح.']}},
+{t:'آلة الدالة',f:'آلة تدخلين فيها عددًا، تطبّق عليه القاعدة، ويخرج عدد جديد.',v:bx(['المدخل<br><b>20</b>','القاعدة<br><b>س − 4</b>','المخرج<br><b>16</b>']),
+ s:['القاعدة: اطرحي 4 من س','إذا دخل 20: 20 − 4 = 16','إذا دخل 9: 9 − 4 = 5','نفس القاعدة لكل الأعداد'],
+ w:'لأن الآلة لا تغيّر رأيها، قاعدة واحدة للجدول كله.',m:'مدخل، ثم قاعدة، ثم مخرج.',
+ g:{q:'القاعدة: اطرحي 5 من س. إذا كانت س = 12 فالمخرج:',o:['17','7','60'],a:1,r:['هذا جمع.','12 − 5 = 7','هذا ضرب.']}},
+{t:'المعادلة ميزان',f:'علامة = ميزان متساوي الكفتين. نريد س وحدها، فنعمل العكس.',v:SCALE('س + 4','11'),
+ s:['س + 4 = 11: عكس الجمع طرح، س = 11 − 4 = 7','7 = س − 2: عكس الطرح جمع، س = 7 + 2 = 9','5س = 30: عكس الضرب قسمة، س = 30 ÷ 5 = 6','نتحقق: نرجع العدد مكان س. 5 × 6 = 30 صحيح','إذا تساوت الكفتان فهي معادلة، وإذا مالت فهي متباينة'],
+ w:'العكس يلغي العملية: لبستِ الجزمة، حتى ترجعين لازم تخلعينها.',m:'زائد عكسه ناقص، وضرب عكسه قسمة.',
+ g:{q:'س − 6 = 10، إذن س تساوي:',o:['4','16','60'],a:1,r:['هنا طرحنا، والعكس هو الجمع.','10 + 6 = 16، والتحقق: 16 − 6 = 10','هذا ضرب.']}},
+{t:'من الكلام إلى معادلة',f:'ترجمي كلمة كلمة، وانتبهي لكلمة «مطروحة من».',
+ s:['«5 مطروحة من عدد تساوي 8»','«عدد» هو س','5 مطروحة من س: س − 5','«تساوي 8»: س − 5 = 8'],
+ w:'مطروحة من عدد: العدد هو الأصل، نأخذ منه 5. مثل: أخذت 5 ريالات من محفظتي.',m:'الذي بعد «من» يُكتب أولًا.',
+ g:{q:'«7 مطروحة من عدد تساوي 3»',o:['7 − س = 3','س − 7 = 3','س − 3 = 7'],a:1,r:['العدد هو الأصل، فيُكتب أولًا.','س هو الأصل ونأخذ منه 7.','تبدّل 3 مع 7. المطروح هو 7.']}},
+{t:'ارسمي المسألة',f:'المسألة الصعبة تصير سهلة إذا رسمناها.',v:bx(['أنا','أختي','أختي'],'bars')+'@VEN2@',
+ s:['معي ومع أختي 15 كرة، ومعها مثلا ما معي','«مثلا» تعني مرتين: أنا جزء، وهي جزآن','المجموع 3 أجزاء: 15 ÷ 3 = 5 كرات لي','في الدوائر المتداخلة: المكان المشترك بين الدائرتين هو من يحب الاثنين معًا','ومع 3 دوائر، الوسط الذي تلتقي فيه كلها هو من يحب الثلاثة'],
+ w:'الرسم يخلي العين تشوف الأجزاء بدل ما نخمّن.',m:'مثلي = جزآن. والمشترك في الوسط.',
+ g:{q:'مع سارة وصديقتها 18 ملصقًا، ومع الصديقة مثلا ما مع سارة. كم مع سارة؟',o:['9','6','12'],a:1,r:['9 لو كانتا متساويتين.','3 أجزاء: 18 ÷ 3 = 6','12 هي ملصقات الصديقة.']}}],
+ bug:{q:'طالبة حسبت 12 − 2 × 5. أين أخطأت؟',l:['12 − 2 = 10','10 × 5 = 50','الناتج 50'],a:0,x:'بدأت بالطرح. الضرب أولًا: 2 × 5 = 10، ثم 12 − 10 = 2'},
+ back:['ما معنى 4ص؟','حلي س + 5 = 14 وتحققي','ليش نعمل العكس؟','ارسمي: معي ومع أخي 21 ريالًا، ومعه مثلا ما معي (7)'],
+ rec:[['ما الأول: الضرب أو الطرح؟','الضرب، إلا إذا فيه أقواس'],['3س = 21، س = ؟','7'],['عكس الجمع؟','الطرح']]},
+/* 8 */{ideas:[
+{t:'الكسر قسمة',f:'الذي نوزّعه فوق، والناس تحت.',v:bar(3,2),
+ s:['فطيرتان على 3 أطفال','2 ÷ 3 = [2/3]','وإذا كان شيئًا واحدًا على 3: [1/3]','البسط فوق: كم قطعة أخذنا. المقام تحت: كم قطعة صار الواحد'],
+ w:'نقسم كل فطيرة إلى 3 قطع، ويأخذ كل طفل قطعة من كل فطيرة، فيصير معه قطعتان.',m:'الشيء فوق، والناس تحت.',
+ g:{q:'5 كيلو تمر على 8 عائلات بالتساوي. نصيب كل عائلة؟',o:['[8/5]','[5/8]','[1/8]'],a:1,r:['انقلب: العائلات تكون تحت.','التمر فوق والعائلات تحت.','هذا لو كان التمر كيلو واحدًا.']}},
+{t:'عائلة الكسور',f:'لوّني الأرباع، وشوفي متى يصير الكسر أكبر من الواحد.',play:1,
+ s:['كسر فعلي: البسط أصغر، وهو أقل من الواحد. مثل [3/4]','كسر غير فعلي: البسط أكبر من المقام أو يساويه. مثل [7/4]','عدد كسري: عدد صحيح ومعه كسر، وهو أكبر من الواحد. مثل [1 3/4]'],
+ w:'[7/4] و [1 3/4] نفس الكمية، لكن العدد الكسري أسهل لما نتخيله.',m:'كسري = صحيح + كسر.',
+ g:{q:'أي واحد عدد كسري؟',o:['[5/6]','[9/6]','[2 1/6]'],a:2,r:['كسر فعلي، أقل من الواحد.','كسر غير فعلي، ما فيه عدد صحيح.','فيه عدد صحيح 2 وكسر.']}},
+{t:'من غير فعلي إلى كسري',f:'كم علبة كاملة نقدر نملأ؟ والباقي نتركه فوق.',v:`<div class="fb2">${[4,4,3].map(k=>`<div>${[1,2,3,4].map(i=>`<i class="${i<=k?'f':''}"></i>`).join('')}</div>`).join('')}</div>`,
+ s:['[11/4]: عندنا 11 ربعًا','كل 4 أرباع تملأ علبة: 11 ÷ 4 = 2 والباقي 3','الناتج هو الصحيح: 2','الباقي هو البسط: 3، والمقام يبقى 4','الجواب [2 3/4]'],
+ w:'المقام اسم القطعة. قطعنا أرباع، وتبقى أرباعًا.',m:'الناتج صحيح، والباقي فوق، والمقام ثابت.',
+ g:{q:'[17/5] = ؟',o:['[3 2/5]','[2 3/5]','[3 5/2]'],a:0,r:['17 ÷ 5 = 3 والباقي 2','تبدّل الناتج مع الباقي.','المقام يبقى 5 تحت.']}},
+{t:'من كسري إلى غير فعلي',f:'نفتح العلب الكاملة ونعد كل القطع.',
+ s:['[2 3/7]','نبدأ من الصحيح: 2 × 7 = 14 قطعة','نضيف القطع التي فوق: 14 + 3 = 17','المقام ثابت: [17/7]'],
+ w:'علبتان في كل علبة 7 قطع، يعني 14 قطعة، ومعنا 3 زيادة.',m:'اضربي مع اللي تحت، واجمعي اللي فوق.',
+ g:{q:'[4 1/2] = ؟',o:['[5/2]','[9/2]','[8/2]'],a:1,r:['هنا جمعنا 4 + 1، والصحيح نضرب 4 × 2 أولًا.','4 × 2 + 1 = 9','نسينا نضيف 1.']}},
+{t:'صفر أو نصف أو واحد؟',f:'كم امتلأ الكأس؟ فاضي تقريبًا، أو نصفه، أو مليان تقريبًا.',v:`<div class="cups">${[['1/9',11],['5/9',55],['8/9',89]].map(([a,h])=>`<div><span style="height:${h}%"></span><b>[${a}]</b></div>`).join('')}</div>`,
+ s:['نحسب نصف المقام: نصف 9 هو 4 ونصف','[1/9]: البسط صغير جدًا، إذن 0','[5/9]: البسط قريب من النصف، إذن [1/2]','[8/9]: البسط قريب من المقام، إذن 1','إذا كان البسط نصف المقام تمامًا مثل [6/12] فهو [1/2]'],
+ w:'البسط يقول كم صبّينا، والمقام يقول كم يتسع الكأس.',m:'قارني البسط بنصف المقام.',
+ g:{q:'قرّبي [6/7]',o:['0','[1/2]','1'],a:2,r:['6 كثيرة من 7.','نصف 7 هو 3 ونصف، و 6 أبعد.','ناقص قطعة واحدة ويمتلئ.']}},
+{t:'مقارنة كسر مع عدد كسري',f:'لا نقارن شيئين بلبسين مختلفين. نلبّسهم نفس اللبس أولًا.',v:'<div class="big">[7/3] ○ [2 2/3]</div>',
+ s:['نحوّل [7/3]: 7 ÷ 3 = 2 والباقي 1، إذن [2 1/3]','نقارن الصحيح: 2 و 2 متساويان','نقارن الكسر: [1/3] أقل من [2/3]','إذن [2 2/3] أكبر، والفم يفتح جهته: {>}'],
+ w:'لأن شكل العددين مختلف، والعين تنخدع بالرقم 7 الكبير.',m:'وحّدي اللبس ثم افتحي الفم للأكبر.',
+ g:{q:'أيهما أكبر: [11/5] أو [3 1/5]؟',o:['[11/5]','[3 1/5]','متساويان'],a:1,r:['[11/5] = [2 1/5] فقط.','3 صحيح أكبر من 2 صحيح.','[11/5] = [2 1/5] وليس 3.']}}],
+ bug:{q:'طالبة حوّلت [3 2/5] إلى كسر غير فعلي. أين أخطأت؟',l:['الصحيح 3 والبسط 2 والمقام 5','3 + 2 = 5','الجواب [5/5]'],a:1,x:'نضرب أولًا: 3 × 5 = 15، ثم نضيف 2 فيصير 17. الجواب [17/5]'},
+ back:['حوّلي [13/4] إلى عدد كسري وارسمي العلب','حوّلي [2 1/3] إلى كسر غير فعلي','4 فطائر على 5 بنات، كم نصيب كل بنت؟','قرّبي [4/9] واشرحي بالكأس'],
+ rec:[['[9/4] عددًا كسريًا؟','[2 1/4]'],['[3 1/2] كسرًا غير فعلي؟','[7/2]'],['الناس فوق أو تحت؟','تحت، في المقام']]}
+]})();
+
+</script>
+<script>
+/* Question makers: GEN[part][idea] = functions that build a fresh question with new numbers.
+ A question: t 'num' (typed), 'mc' or 'order'; q text; f/o+a answer; r why each choice is wrong; s worked steps. */
+const GEN=(()=>{
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)), P=a=>a[R(0,a.length-1)], sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=R(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const not=(f,bad)=>{let x;do x=f();while(bad(x));return x}, gcd=(a,b)=>b?gcd(b,a%b):a;
+// n whole units of 1/10^p -> "3,05" (no trailing zeros unless keep)
+const D=(n,p,keep)=>{if(!p)return String(n);let s=String(n).padStart(p+1,'0'),a=s.slice(0,-p),b=s.slice(-p);if(!keep)b=b.replace(/0+$/,'');return b?a+','+b:a};
+const num=(q,f,s)=>({t:'num',q,f:(Array.isArray(f)?f:[['الناتج',f]]).map(([l,...v])=>[l,...v.map(String)]),s});
+const mc=(q,ok,bad,s)=>{const seen=[ok],l=[[ok,0]];for(const[b,w]of bad)if(!seen.includes(b)&&l.length<4){seen.push(b);l.push([b,w])}const m=sh(l);return{t:'mc',q,o:m.map(x=>x[0]),r:m.map(x=>x[1]),a:m.findIndex(x=>x[0]===ok),s}};
+const ord=(q,list,txt,s)=>{const o=sh(list.map((_,i)=>i));if(o.every((x,i)=>x===i))o.reverse();return{t:'order',q,o:o.map(i=>txt(list[i])),a:list.map((_,i)=>o.indexOf(i)),sep:' ، ',s}};
+const PL=['الآحاد','العشرات','المئات','آحاد الألوف','عشرات الألوف','مئات الألوف','آحاد الملايين','عشرات الملايين','مئات الملايين','آحاد البلايين','عشرات البلايين'];
+const ZW=['','صفر واحد','صفران','3 أصفار','4 أصفار','5 أصفار','6 أصفار'];
+const big=(n)=>{const d=[R(1,9)];while(d.length<n)d.push(Math.random()<.2?0:R(1,9));return d};
+const under=(d,i)=>d.map((c,k)=>k===i?`_${c}_`:c).join('');
+// printed right to left: the first number stands on the right, so "<" opens toward it
+const sign=(A,B,a,b,s,same)=>{const c=a>b?'{<}':a<b?'{>}':'{=}',w={'{<}':'الفم هنا يفتح جهة العدد الأول. هل هو الأكبر فعلًا؟','{>}':'الفم هنا يفتح جهة العدد الثاني. هل هو الأكبر فعلًا؟','{=}':'علامة = تعني أن القيمتين متساويتان تمامًا.'};return mc(`اختاري الإشارة المناسبة: $${A} ○ ${B}$`,c,['{<}','{>}','{=}'].filter(x=>x!==c).map(x=>[x,w[x]]),[...s,a===b?'القيمتان متساويتان، إذن نستعمل =':`الأكبر هو ${a>b?A:B}، فالفم يفتح جهته`])};
+const split=(v)=>String(v).replace(/\B(?=(\d{3})+$)/g,' | ');
+return[
+/* 1 place value */[
+ [()=>{const n=R(7,11),d=big(n),i=not(()=>R(0,n-1),x=>!d[x]||n-1-x<2),z=n-1-i,c=[z+1,z-1,z+3,z-3].filter(x=>x>=0&&x<n);return mc(`ما اسم منزلة الرقم الذي تحته خط؟ $${under(d,i)}$`,PL[z],c.map(x=>[PL[x],`${PL[x]} فيها الرقم ${d[n-1-x]}.`]),[`نفصل العمارات من اليمين: ${split(d.join(''))}`,`الرقم ${d[i]} على يمينه ${z} من الأرقام`,`منزلته ${PL[z]}`])},
+  ()=>{const n=R(7,10),d=big(n),z=R(3,n-1);return num(`أي رقم يسكن في منزلة ${PL[z]}؟ $${d.join('')}$`,[['الرقم',d[n-1-z]]],[`نفصل العمارات: ${split(d.join(''))}`,`نعد من اليمين حتى ${PL[z]}`,`الرقم هو ${d[n-1-z]}`])}],
+ [()=>{const n=R(6,9),d=big(n),i=not(()=>R(0,n-2),x=>!d[x]||n-1-x<2),z=n-1-i;return num(`ما القيمة المنزلية للرقم الذي تحته خط؟ $${under(d,i)}$`,[['القيمة',d[i]*10**z]],[`على يمين ${d[i]} يوجد ${z} من الأرقام`,`نكتب ${d[i]} وبعدها ${z} من الأصفار`,`القيمة ${d[i]*10**z}`])},
+  ()=>{const g=R(2,9),z=R(3,6),d=big(z+2);d[1]=g;const v=g*10**z;return mc(`القيمة المنزلية للرقم الذي تحته خط: $${under(d,1)}$`,String(v),[[String(v/10),'ناقص صفر. عدّي الأرقام التي على يمينه مرة ثانية.'],[String(v*10),'زاد صفر. عدّي الأرقام التي على يمينه مرة ثانية.'],[PL[z],'هذا اسم المنزلة، والسؤال عن القيمة.']],[`على يمين ${g} يوجد ${z} من الأرقام`,`إذن ${z} من الأصفار: ${v}`])}],
+ [()=>{const a=R(2,98),b=P([R(2,9),R(11,99),R(101,999)]),c=P([R(1,9),R(11,99),R(101,999)]),v=a*1e6+b*1e3+c,p=x=>String(x).padStart(3,'0');return num(`اكتبي بالأرقام: ${a} مليون و ${b} ألف و ${c}`,[['العدد',v]],[`عمارة الملايين: ${a}`,`عمارة الألوف 3 أرقام: ${p(b)}`,`عمارة الآحاد 3 أرقام: ${p(c)}`,`العدد ${v}`])},
+  ()=>{const a=R(2,9),b=R(2,9)*10,c=R(2,9),v=a*1e6+b*1e3+c,t=(x,y,z)=>`${x} مليون و ${y} ألف و ${z}`;return mc(`كيف نقرأ العدد؟ $${v}$`,t(a,b,c),[[t(a,b/10,c),`عمارة الألوف فيها 0${b}، يعني ${b} وليس ${b/10}.`],[t(a*10,b,c),`عمارة الملايين فيها ${a} فقط.`],[t(a,b,c*10),`عمارة الآحاد فيها 00${c}، يعني ${c}.`]],[`نفصل العمارات: ${split(v)}`,t(a,b,c)])}],
+ [()=>{const n=R(4,6),d=big(n),i=R(1,n-2),e=[...d];e[i]=not(()=>R(0,9),x=>x===d[i]);if(Math.random()<.3)e.pop();const A=+d.join(''),B=+e.join('');return sign(A,B,A,B,[String(A).length===String(B).length?`عدد المنازل متساوٍ، نقارن من اليسار. أول اختلاف: ${d[i]} مع ${e[i]}`:'عدد المنازل مختلف. الأكثر منازل هو الأكبر'])},
+  ()=>{const b=R(2,9)*1000,s=new Set;while(s.size<4)s.add(b+P([R(1,9)*100,R(1,9)*10,R(1,9)*100+R(1,9)]));const up=Math.random()<.5,l=[...s].sort((x,y)=>up?x-y:y-x);return ord(`رتّبي ${up?'تصاعديًا (من الأصغر إلى الأكبر)':'تنازليًا (من الأكبر إلى الأصغر)'}:`,l,String,[`نبدأ بـ${up?'الأصغر':'الأكبر'}: ${l[0]}`,`الترتيب: ${l.join(' ، ')}`])}]],
+/* 2 decimals */[
+ [()=>{const w=R(1,9),d=[R(1,9),R(1,9),R(1,9)],i=R(0,2),v=k=>D(d[i],k+1),N=['أجزاء العشرة','أجزاء المئة','أجزاء الألف'];return mc(`ما قيمة الرقم الذي تحته خط؟ $${w},${under(d,i)}$`,v(i),[0,1,2].filter(k=>k!==i).map(k=>[v(k),`هذه قيمة منزلة ${N[k]}، وفيها الرقم ${d[k]}.`]).concat([[String(d[i]),'هذه قيمته لو كان قبل الفاصلة.']]),[`هو في المنزلة رقم ${i+1} بعد الفاصلة: ${N[i]}`,`القيمة ${v(i)}`])},
+  ()=>{const d=[R(1,9),R(1,9),R(1,9)],w=R(11,99),i=R(0,2),N=['جزء من عشرة','جزء من مئة','جزء من ألف'];return mc(`ما اسم منزلة الرقم الذي تحته خط؟ $${w},${under(d,i)}$`,N[i],[0,1,2].filter(k=>k!==i).map(k=>[N[k],`${N[k]} فيها الرقم ${d[k]}.`]).concat([['آحاد',`الآحاد قبل الفاصلة وفيها الرقم ${w%10}.`]]),['بعد الفاصلة بالترتيب: عشرة، مئة، ألف',`إذن ${N[i]}`])}],
+ [()=>{const p=R(1,3),n=p===1?R(1,9):not(()=>R(1,p===2?99:P([9,99,999])),x=>x%10===0);return num(`اكتبي الكسر [${n}/${10**p}] كسرًا عشريًا:`,D(n,p),[`المقام ${10**p} فيه ${ZW[p]}`,`نحتاج ${p} من المنازل بعد الفاصلة`,`الجواب ${D(n,p)}`])},
+  ()=>{const p=R(2,3),n=not(()=>R(3,p===2?99:P([99,999])),x=>x%10===0);return num(`اكتبي ${D(n,p)} كسرًا اعتياديًا، بدون اختصار:`,[['البسط',n],['المقام',10**p]],[`بعد الفاصلة ${p} من المنازل`,`المقام 1 وأمامه ${ZW[p]}: ${10**p}`,`الجواب [${n}/${10**p}]`])}],
+ [()=>{const a=R(2,9)*10,b=R(1,9),c=R(1,9),d=R(1,9),z=Math.random()<.35;return num(`اكتبي بالصيغة القياسية: $${a} + ${b} + ${z?'':`0,${c} + `}0,0${d}$`,[['العدد',`${a+b},${z?0:c}${d}`]],[`قبل الفاصلة: ${a} + ${b} = ${a+b}`,`أجزاء العشرة: ${z?'لا يوجد، نكتب 0':c}`,`أجزاء المئة: ${d}`,`العدد ${a+b},${z?0:c}${d}`])},
+  ()=>{const w=R(11,49),h=Math.random()<.6,n=h?P([R(2,9),R(11,99)]):R(2,9),v=w+','+String(n).padStart(h?2:1,'0');return num(`اكتبي بالصيغة القياسية: ${w} و ${n} من ${h?'مئة':'عشرة'}`,[['العدد',v]],[`${w} قبل الفاصلة`,h?'من مئة: نحتاج منزلتين بعد الفاصلة':'من عشرة: نحتاج منزلة واحدة بعد الفاصلة',`العدد ${v}`])},
+  ()=>{const a=R(2,9),b=R(1,9),c=not(()=>R(1,9),x=>x===a);return mc(`الصيغة التحليلية للعدد ${a}${b},${c} هي:`,`${a}0 + ${b} + 0,${c}`,[[`${a} + ${b} + ${c}`,'هذه الأرقام بدون قيمها.'],[`${a}0 + ${b} + 0,0${c}`,`${c} في أول منزلة بعد الفاصلة، فهي 0,${c}.`],[`${a}00 + ${b}0 + ${c}`,`هذا تحليل ${a}${b}${c} بدون فاصلة.`]],[`${a} عشرات = ${a}0`,`${b} آحاد`,`${c} أجزاء من عشرة = 0,${c}`])}],
+ [()=>{const w=R(1,20),k=R(0,3);if(!k){const x=R(1,9);return sign(`${w},${x}`,`${w},${x}${P(['0','00'])}`,1,1,['الأصفار في آخر الكسر العشري لا تغيّر قيمته'])}const a=R(2,9),b=not(()=>R(11,98),x=>x%10===0),s=Math.random()<.5,A=`${w},${a}`,B=`${w},${b}`;return s?sign(A,B,a*10,b,[`نساوي المنازل: ${A}0 و ${B}`,`نقارن ${a*10} مع ${b}`]):sign(B,A,b,a*10,[`نساوي المنازل: ${A}0 و ${B}`,`نقارن ${a*10} مع ${b}`])},
+  ()=>{const w=R(1,9),a=R(2,8),l=[w*100+a*10,w*100+a*10+R(1,9),w*100+a,(w+1)*100+R(1,a)],up=Math.random()<.5;l.sort((x,y)=>up?x-y:y-x);return ord(`رتّبي ${up?'تصاعديًا (من الأصغر إلى الأكبر)':'تنازليًا (من الأكبر إلى الأصغر)'}:`,l,x=>D(x,2),['نساوي المنازل بالأصفار: '+l.map(x=>D(x,2,1)).join(' ، '),`الترتيب: ${l.map(x=>D(x,2)).join(' ، ')}`])}]],
+/* 3 round, add, subtract */[
+ [()=>{const k=R(1,3),u=10**k,n=not(()=>R(u*12/10|0,u*90),x=>x%u===0),v=Math.round(n/u)*u,nb=Math.floor(n/(u/10))%10;return num(`قرّبي ${n} إلى أقرب ${['','عشرة','مئة','ألف'][k]}:`,v,[`الجار على اليمين هو ${nb}`,nb>=5?'5 أو أكثر: نزيد 1':'أقل من 5: يبقى كما هو',`الجواب ${v}`])},
+  ()=>{const one=Math.random()<.5,w=R(2,48),a=R(1,8),b=R(1,9),n=w*100+a*10+b;if(one){const nb=a,v=nb>=5?w+1:w;return num(`قرّبي ${D(n,2)} إلى أقرب عدد صحيح:`,v,[`الجار بعد الفاصلة هو ${nb}`,nb>=5?'نزيد 1 على العدد الصحيح':'يبقى العدد الصحيح كما هو',`الجواب ${v}`])}const v=D(w*10+a+(b>=5?1:0),1);return num(`قرّبي ${D(n,2)} إلى أقرب جزء من عشرة:`,v,[`ننظر إلى أجزاء المئة: ${b}`,b>=5?'5 أو أكثر: نزيد 1':'أقل من 5: يبقى كما هو',`الجواب ${v}`])}],
+ [()=>{const u=P([100,1000]),f=()=>not(()=>R(2*u,9*u),x=>x%u===0),r=x=>Math.round(x/u)*u,plus=Math.random()<.5;let a=f(),b=f();if(r(a)<r(b))[a,b]=[b,a];if(!plus&&r(a)===r(b))a+=u;const v=plus?r(a)+r(b):r(a)-r(b);return num(`قدّري الناتج بالتقريب إلى أقرب ${u===100?'مئة':'ألف'}: $${a} ${plus?'+':'−'} ${b}$`,[['التقدير',v]],[`${a} تقرّب إلى ${r(a)}`,`${b} تقرّب إلى ${r(b)}`,`${r(a)} ${plus?'+':'−'} ${r(b)} = ${v}`])},
+  ()=>{const a=R(12,60)*10+R(1,9),b=R(3,11)*10+R(1,9),r=x=>Math.round(x/10);return num(`قدّري الناتج بالتقريب إلى أقرب عدد صحيح: $${D(a,1)} + ${D(b,1)}$`,[['التقدير',r(a)+r(b)]],[`${D(a,1)} تقرّب إلى ${r(a)}`,`${D(b,1)} تقرّب إلى ${r(b)}`,`${r(a)} + ${r(b)} = ${r(a)+r(b)}`])}],
+ [()=>{const a=not(()=>R(12,99),x=>x%10===0),p=R(2,3),b=not(()=>R(10**p,6*10**p),x=>x%10===0),A=a*10**(p-1);return num(`أوجدي الناتج: $${D(a,1)} + ${D(b,p)}$`,D(A+b,p),[`نكمل بالأصفار: ${D(A,p,1)} + ${D(b,p,1)}`,'نجمع من اليمين، والفاصلة تحت الفاصلة',`الناتج ${D(A+b,p)}`])},
+  ()=>{const a=not(()=>R(1100,9800),x=>x%10===0),b=not(()=>R(1100,9800),x=>x%10===0);return num(`أوجدي الناتج: $V(${D(a,2)}|+|${D(b,2)})$`,D(a+b,2),[`أجزاء المئة: ${a%10} + ${b%10} = ${a%10+b%10}`,'نكمل بقية المنازل، ولا ننسى الحمل',`الناتج ${D(a+b,2)}`])}],
+ [()=>{const b=not(()=>R(1100,5800),x=>x%10<3||x%10===0),a=not(()=>R(b+400,9900),x=>x%10===0||x%10>=b%10);return num(`أوجدي الناتج: $V(${D(a,2)}|−|${D(b,2)})$`,D(a-b,2),[`${a%10} أصغر من ${b%10}، نستلف فتصير ${a%10+10}`,`${a%10+10} − ${b%10} = ${a%10+10-b%10}`,`نكمل الطرح: الناتج ${D(a-b,2)}`])},
+  ()=>{const b=not(()=>R(15,48),x=>x%10===0),a=not(()=>R(b+12,99),x=>x%10===0),t=P([['مع هدى','ريالًا، صرفت منها','ريالًا. كم بقي معها؟'],['طول الشريط','مترًا، قصصنا منه','مترًا. كم بقي منه؟'],['في الخزان','لترًا، استعملنا منها','لترًا. كم بقي؟']]);return num(`${t[0]} ${D(a,1)} ${t[1]} ${D(b,1)} ${t[2]}`,[['الباقي',D(a-b,1)]],['«كم بقي» تعني طرح',`${D(a,1)} − ${D(b,1)} = ${D(a-b,1)}`])}]],
+/* 4 properties */[
+ [()=>{const a=R(2,9),b=R(11,19),c=R(2,9),o=P(['+','×']),k=P([['الإبدال',`${a} ${o} ${b} = ${b} ${o} ${a}`,'تغيّر ترتيب العددين فقط'],['التجميع',`(${a} ${o} ${b}) ${o} ${c} = ${a} ${o} (${b} ${o} ${c})`,'الترتيب نفسه وتحركت الأقواس'],['التوزيع',`${a} × (${b} + ${c}) = (${a} × ${b}) + (${a} × ${c})`,'العدد توزّع على البيتين'],['العنصر المحايد',o==='+'?`${b} + 0 = ${b}`:`${b} × 1 = ${b}`,'العدد بقي كما هو']]),W={'الإبدال':'في الإبدال يتبدل مكان العددين فقط.','التجميع':'في التجميع تتحرك الأقواس والترتيب ثابت.','التوزيع':'في التوزيع ضرب على قوس فيه جمع.','العنصر المحايد':'المحايد: جمع 0 أو ضرب في 1.'};return mc(`ما الخاصية المستعملة؟ $${k[1]}$`,k[0],Object.keys(W).filter(x=>x!==k[0]).map(x=>[x,W[x]]),[k[2],`إذن الخاصية: ${k[0]}`])},
+  ()=>{const a=R(21,89),b=not(()=>R(21,89),x=>x===a),c=R(2,9),d=not(()=>R(2,9),x=>x===c),e=not(()=>R(2,9),x=>x===c||x===d);return Math.random()<.5?num(`ما العدد المفقود؟ $${a} + □ = ${b} + ${a}$`,[['العدد',b]],['خاصية الإبدال: العددان نفسهما بترتيب مختلف',`المفقود ${b}`]):num(`ما العدد المفقود؟ $(${c} × ${d}) × ${e} = ${c} × (□ × ${e})$`,[['العدد',d]],['خاصية التجميع: الأعداد نفسها وتحركت الأقواس',`المفقود ${d}`])}],
+ [()=>{const a=R(112,9876),k=R(0,2);return num(`أوجدي الناتج: $${a} ${['× 1','× 0','+ 0'][k]}$`,[a,0,a][k],[['الواحد مرآة الضرب: العدد لا يتغير','أي عدد × 0 = 0','الصفر مرآة الجمع: العدد لا يتغير'][k],`الناتج ${[a,0,a][k]}`])},
+  ()=>{const a=R(112,987),m=Math.random()<.5;return num(`ما العدد المفقود؟ $${a} ${m?'×':'+'} □ = ${a}$`,[['العدد',m?1:0]],[m?'المحايد في الضرب هو 1':'المحايد في الجمع هو 0'])}],
+ [()=>{const a=R(3,9),t=P([10,20]),b=R(2,9);return num(`أوجدي الناتج بالتوزيع: $${a} × ${t+b} = ${a} × (${t} + ${b})$`,[[`${a} × ${t}`,a*t],[`${a} × ${b}`,a*b],['الناتج',a*(t+b)]],[`${a} × ${t} = ${a*t}`,`${a} × ${b} = ${a*b}`,`${a*t} + ${a*b} = ${a*(t+b)}`])},
+  ()=>{const a=R(3,9),b=R(2,9),c=not(()=>R(2,9),x=>x===b);return num(`أوجدي القيمة: $${a} × (${b} + ${c})$`,a*(b+c),[`نوزّع: (${a} × ${b}) + (${a} × ${c})`,`${a*b} + ${a*c} = ${a*(b+c)}`])}],
+ [()=>{const k=R(1,5),h=R(1,6)*100,b=h-k,a=h+R(1,3)*100+R(11,80);return num(`استعملي الموازنة: $${a} − ${b}$`,[[`كم نضيف للعددين ليصير ${b} عددًا سهلًا؟`,k],['الناتج',a-b]],[`${b} + ${k} = ${h}`,`نضيف ${k} للعدد الأول أيضًا: ${a+k}`,`${a+k} − ${h} = ${a-b}`])}]],
+/* 5 multiply */[
+ [()=>{const a=R(2,9),b=R(2,9),p=R(1,2),q=R(1,3),x=a*10**p,y=b*10**q;return num(`أوجدي الناتج ذهنيًا: $${x} × ${y}$`,x*y,[`نخبّي ${p+q} من الأصفار`,`${a} × ${b} = ${a*b}`,`نرجع الأصفار: ${x*y}`])},
+  ()=>{const a=R(12,98),p=R(1,3);return num(`أوجدي الناتج ذهنيًا: $${a} × ${10**p}$`,a*10**p,[`${10**p} فيها ${ZW[p]}`,`نكتب ${a} ونضيف الأصفار: ${a*10**p}`])}],
+ [()=>{const f=()=>not(()=>R(12,88),x=>x%10===0||x%10===5),a=f(),b=f(),r=x=>Math.round(x/10)*10;return num(`قدّري الناتج بالتقريب إلى أقرب عشرة: $${a} × ${b}$`,[['التقدير',r(a)*r(b)]],[`${a} تقرّب إلى ${r(a)}`,`${b} تقرّب إلى ${r(b)}`,`${r(a)} × ${r(b)} = ${r(a)*r(b)}`])},
+  ()=>{const a=R(3,9),b=not(()=>R(12,88),x=>x%10===0||x%10===5),r=Math.round(b/10)*10;return num(`قدّري الناتج بتقريب ${b} إلى أقرب عشرة: $${a} × ${b}$`,[['التقدير',a*r]],[`${b} تقرّب إلى ${r}`,`${a} × ${r} = ${a*r}`])}],
+ [()=>{const a=R(1,4)*10,b=R(2,9),c=R(1,4)*10,d=R(2,9);return num(`قطّعي المستطيل: $${a+b} × ${c+d}$`,[[`${a} × ${c}`,a*c],[`${b} × ${c}`,b*c],[`${a} × ${d}`,a*d],[`${b} × ${d}`,b*d],['الناتج',(a+b)*(c+d)]],[`القطع: ${a*c} ، ${b*c} ، ${a*d} ، ${b*d}`,`نجمعها: ${(a+b)*(c+d)}`])}],
+ [()=>{const a=R(12,79),b=not(()=>R(12,59),x=>x%10===0),u=b%10,t=b-u;return num(`أوجدي الناتج: $V(${a}|×|${b})$`,a*b,[`${a} × ${u} = ${a*u}`,`السطر الثاني يلبس صفرًا: ${a} × ${t} = ${a*t}`,`${a*u} + ${a*t} = ${a*b}`])}],
+ [()=>{const c=R(12,45)*10,d=P([20,30,40]),t=P([['تقطع حافلة','كيلومترًا في اليوم. كم كيلومترًا تقطع في','يومًا؟'],['ينتج مصنع','علبة في اليوم. كم علبة ينتج في','يومًا؟']]);return num(`${t[0]} ${c} ${t[1]} ${d} ${t[2]}`,c*d,['كمية تتكرر كل يوم: نضرب',`${c} × ${d} = ${c*d}`])},
+  ()=>{const p=R(4,9),a=R(4,7);return num(`ثمن الكتاب ${p} ريالات. ما ثمن ${a} كتب، ثم ${a+1} كتب؟`,[[`${a} كتب`,a*p],[`${a+1} كتب`,(a+1)*p]],[`${a} × ${p} = ${a*p}`,`${a+1} × ${p} = ${(a+1)*p}`])}]],
+/* 6 divide */[
+ [()=>{const d=R(3,9),q=R(3,9),r=R(1,d-1);return num(`نوزّع ${d*q+r} حلاوة على ${d} أطفال بالتساوي.`,[['نصيب كل طفل',q],['الباقي',r]],[`${d} × ${q} = ${d*q}`,`${d*q+r} − ${d*q} = ${r}، وهو أصغر من ${d}`])},
+  ()=>{const d=R(3,8),q=R(12,39);return num(`اشترينا ${d} ألعاب متساوية الثمن بـ ${d*q} ريالًا. ما ثمن اللعبة؟`,[['الثمن',q]],['نوزّع الثمن بالتساوي: قسمة',`${d*q} ÷ ${d} = ${q}`])}],
+ [()=>{const d=R(2,9),q=R(2,9),p=R(1,2),k=R(0,1),a=d*q*10**(p+k),b=d*10**k;return num(`أوجدي الناتج ذهنيًا: $${a} ÷ ${b}$`,q*10**p,[k?'نشطب صفرًا من كل عدد':`الحقيقة: ${d*q} ÷ ${d} = ${q}`,`${a/10**k} ÷ ${d} = ${q*10**p}`])},
+  ()=>{const d=R(2,9),q=R(2,9);return num(`أوجدي الناتج ذهنيًا: $${d*q*100} ÷ ${d*100}$`,q,['نشطب صفرين من كل عدد',`${d*q} ÷ ${d} = ${q}`])}],
+ [()=>{const d=R(3,9),q=R(3,9)*10,n=d*q,e=P([-1,1])*R(1,2),x=n+e;return mc(`ما أنسب تقدير لناتج ${x} ÷ ${d}؟`,`${n} ÷ ${d} = ${q}`,[[`${n} ÷ ${d} = ${q/10}`,`راجعي الأصفار: ${q/10} × ${d} = ${q/10*d} فقط.`],[`${n+d*20} ÷ ${d} = ${q+20}`,`${n+d*20} بعيد عن ${x}.`],[`${n-d*20} ÷ ${d} = ${q-20}`,`${n-d*20} بعيد عن ${x}.`]],[`نبحث عن عدد قريب من ${x} يقبل القسمة على ${d} بسهولة: ${n}`,`${n} ÷ ${d} = ${q}`])}],
+ [()=>{const d=R(3,9),q=R(112/d|0||12,999/d|0),r=R(0,d-1),n=not(()=>d*R(Math.ceil(105/d),Math.floor(980/d))+R(0,d-1),x=>x<100||x>999);return num(`أوجدي الناتج والباقي: $L(${d}|${n})$`,[['الناتج',n/d|0],['الباقي',n%d]],['قطة ضحكت طارت نطّت: قسمة، ضرب، طرح، نزول',`${n} ÷ ${d} = ${n/d|0} والباقي ${n%d}`,`التحقق: ${n/d|0} × ${d} + ${n%d} = ${n}`])}],
+ [()=>{const d=R(11,32),q=R(2,9),r=R(0,d-1),n=d*q+r;return num(`أوجدي الناتج والباقي: $L(${d}|${n})$`,[['الناتج',q],['الباقي',r]],[`نجرّب بالضرب: ${d} × ${q} = ${d*q}`,`${n} − ${d*q} = ${r}`])},
+  ()=>{const d=P([12,14,15,16,18,24]),q=R(3,12),r=R(1,d-1),n=d*q+r,t=P([['بيضة','كل طبق يتسع لـ','كم طبقًا يمتلئ؟'],['طالبة','كل حافلة تتسع لـ','كم حافلة تمتلئ؟'],['كتابًا','كل صندوق يتسع لـ','كم صندوقًا يمتلئ؟']]);return num(`عندنا ${n} ${t[0]}، و${t[1]} ${d}. ${t[2]} وكم يبقى؟`,[['عدد الممتلئ',q],['الباقي',r]],[`${d} × ${q} = ${d*q}`,`${n} − ${d*q} = ${r} لا تكفي لواحد آخر`])}]],
+/* 7 expressions */[
+ [()=>{const c=R(3,9),v=R(2,9),x=P(['س','م','ن']);return num(`إذا كانت ${x} = ${v}، فما قيمة ${c}${x}؟`,[['القيمة',c*v]],['العدد ملتصق بالحرف: ضرب',`${c} × ${v} = ${c*v}`])},
+  ()=>{const a=R(2,9),b=a+R(2,9),k=R(0,2);return k===0?num(`إذا كانت أ = ${a} ، ب = ${b}، فما ناتج طرح أ من ب؟`,b-a,['الذي بعد «من» يُكتب أولًا: ب − أ',`${b} − ${a} = ${b-a}`]):k===1?num(`إذا كانت ص = ${a*b}، فما ناتج قسمة ص على ${a}؟`,b,[`نضع ${a*b} مكان ص`,`${a*b} ÷ ${a} = ${b}`]):num(`إذا كانت س = ${a}، فما قيمة س + ${b}؟`,a+b,[`نضع ${a} مكان س`,`${a} + ${b} = ${a+b}`])}],
+ [()=>{const b=R(2,6),c=R(2,6),a=b*c+R(3,20);return num(`أوجدي القيمة: $${a} − ${b} × ${c}$`,a-b*c,[`الضرب أولًا: ${b} × ${c} = ${b*c}`,`${a} − ${b*c} = ${a-b*c}`])},
+  ()=>{const a=R(2,9),c=R(2,8),b=c+R(2,9);return num(`أوجدي القيمة: $${a} × (${b} − ${c})$`,a*(b-c),[`القوس أولًا: ${b} − ${c} = ${b-c}`,`${a} × ${b-c} = ${a*(b-c)}`])},
+  ()=>{const b=R(2,6),c=R(2,6),a=R(3,20);return num(`أوجدي القيمة: $${a} + ${b} × ${c}$`,a+b*c,[`الضرب أولًا: ${b*c}`,`${a} + ${b*c} = ${a+b*c}`])}],
+ [()=>{const k=R(3,9),a=k+R(2,9),b=a+R(2,9),o=P(['−','+','×']),f=x=>o==='−'?x-k:o==='+'?x+k:x*k,t={'−':`اطرحي ${k} من س`,'+':`أضيفي ${k} إلى س`,'×':`اضربي س في ${k}`}[o];return num(`أكملي جدول الدالة. القاعدة: ${t}.`,[[`س = ${a}`,f(a)],[`س = ${b}`,f(b)]],[`${a} ${o} ${k} = ${f(a)}`,`${b} ${o} ${k} = ${f(b)}`])}],
+ [()=>{const a=R(3,15),x=R(3,15);return Math.random()<.5?num(`حلي المعادلة: $س + ${a} = ${a+x}$`,[['س',x]],['عكس الجمع طرح',`${a+x} − ${a} = ${x}`,`التحقق: ${x} + ${a} = ${a+x}`]):num(`حلي المعادلة: $${x} = س − ${a}$`,[['س',a+x]],['عكس الطرح جمع',`${x} + ${a} = ${a+x}`,`التحقق: ${a+x} − ${a} = ${x}`])},
+  ()=>{const a=R(3,9),x=R(3,9);return num(`حلي المعادلة: $${a}س = ${a*x}$`,[['س',x]],['عكس الضرب قسمة',`${a*x} ÷ ${a} = ${x}`,`التحقق: ${a} × ${x} = ${a*x}`])}],
+ [()=>{const a=R(3,9),b=not(()=>R(4,19),x=>x===a),k=R(0,2);return k===0?mc(`«${a} مطروحة من عدد تساوي ${b}»، المعادلة هي:`,`س − ${a} = ${b}`,[[`${a} − س = ${b}`,'العدد هو الأصل، فيُكتب أولًا.'],[`س − ${b} = ${a}`,`المطروح هو ${a} وليس ${b}.`],[`س + ${a} = ${b}`,'مطروحة تعني ناقص.']],['العدد الذي بعد «من» هو س ونكتبه أولًا',`س − ${a} = ${b}`]):k===1?mc(`«عدد مضاف إليه ${a} يساوي ${a+b}»، المعادلة هي:`,`س + ${a} = ${a+b}`,[[`س − ${a} = ${a+b}`,'مضاف تعني زائد.'],[`${a}س = ${a+b}`,'هذا ضرب، والمطلوب إضافة.'],[`س + ${a+b} = ${a}`,'تبدّل الناتج مع المضاف.']],['مضاف إليه: +',`س + ${a} = ${a+b}`]):mc(`«${a} أمثال عدد تساوي ${a*b}»، المعادلة هي:`,`${a}س = ${a*b}`,[[`س + ${a} = ${a*b}`,'أمثال تعني ضرب.'],[`س − ${a} = ${a*b}`,'أمثال تعني ضرب.'],[`${a*b}س = ${a}`,'تبدّل الناتج مع عدد الأمثال.']],['أمثال: ضرب',`${a}س = ${a*b}`])}],
+ [()=>{const x=R(3,12),k=R(2,3);return num(`مع أحمد وأخيه ${x*(k+1)} بطاقة، ومع أخيه ${k===2?'مثلا':'3 أمثال'} ما مع أحمد. كم بطاقة مع أحمد؟`,[['مع أحمد',x]],[`أحمد جزء واحد، وأخوه ${k} أجزاء، المجموع ${k+1}`,`${x*(k+1)} ÷ ${k+1} = ${x}`])},
+  ()=>{const a=R(4,12),c=R(2,6),b=R(4,12),k=R(0,1);return k?num(`كم طالبة تحب الرسم والسباحة معًا؟@VEN:${a}:${c}:${b}@`,[['العدد',c]],['ننظر إلى المنطقة المشتركة بين الدائرتين',`العدد ${c}`]):num(`كم طالبة تحب الرسم؟ (كل من داخل دائرة الرسم)@VEN:${a}:${c}:${b}@`,[['العدد',a+c]],['دائرة الرسم فيها جزآن: الرسم فقط، والمشترك',`${a} + ${c} = ${a+c}`])}]],
+/* 8 fractions */[
+ [()=>{const b=R(3,9),a=not(()=>R(1,b-1),x=>gcd(x,b)>1),t=P([['كيلو تمر','عائلات'],['فطائر','أطفال'],['أمتار قماش','بنات']]);return num(`وزّعنا ${a} ${t[0]} على ${b} ${t[1]} بالتساوي. ما نصيب كل واحد؟`,[['البسط',a],['المقام',b]],['الشيء الذي نوزّعه فوق، والناس تحت',`[${a}/${b}]`])}],
+ [()=>{const b=R(4,9),x=R(1,b-1),y=b+R(1,b-2),w=R(1,5),z=R(1,b-1),k=R(0,2),n=['كسر فعلي','كسر غير فعلي','عدد كسري'],o=[`[${x}/${b}]`,`[${y}/${b}]`,`[${w} ${z}/${b}]`],r=['البسط أصغر من المقام، فهو كسر فعلي.','البسط أكبر من المقام، فهو كسر غير فعلي.','فيه عدد صحيح مع كسر، فهو عدد كسري.'];return mc(`أي واحد هو ${n[k]}؟`,o[k],[0,1,2].filter(i=>i!==k).map(i=>[o[i],r[i]]),[r[k]])}],
+ [()=>{const b=R(3,9),w=R(1,6),c=not(()=>R(1,b-1),x=>gcd(x,b)>1),n=w*b+c;return num(`اكتبي [${n}/${b}] على صورة عدد كسري:`,[['العدد الصحيح',w],['البسط',c],['المقام',b]],[`${n} ÷ ${b} = ${w} والباقي ${c}`,`الجواب [${w} ${c}/${b}]`])}],
+ [()=>{const b=R(3,9),w=R(1,7),c=R(1,b-1),n=w*b+c;return num(`اكتبي [${w} ${c}/${b}] على صورة كسر غير فعلي:`,[['البسط',n],['المقام',b]],[`${w} × ${b} = ${w*b}`,`${w*b} + ${c} = ${n}`,`الجواب [${n}/${b}]`])}],
+ [()=>{const b=R(8,12),k=R(0,2),a=[1,b%2?P([(b-1)/2,(b+1)/2]):b/2,b-1][k],o=['0','[1/2]','1'],r=[`0 يعني أن البسط صغير جدًا. و ${a} من ${b} أكبر من ذلك.`,`نصف ${b} هو ${D(b*5,1)}، والبسط ${a} بعيد عنه.`,`1 يعني أن البسط قريب من ${b}، والبسط هنا ${a}.`];return mc(`قرّبي إلى صفر أو نصف أو واحد: $[${a}/${b}]$`,o[k],[0,1,2].filter(i=>i!==k).map(i=>[o[i],r[i]]),[`نصف المقام ${D(b*5,1)}`,['البسط صغير جدًا','البسط قريب من النصف','البسط قريب من المقام'][k],`الجواب ${o[k]}`])}],
+ [()=>{const b=R(3,8),w=R(1,4),c=R(1,b-1),n=w*b+c,W=P([w,w,w+1]),e=not(()=>R(1,b-1),x=>W===w&&b>2&&x===c&&Math.random()<.6),m=W*b+e,A=`[${n}/${b}]`,B=`[${W} ${e}/${b}]`,s=[`نحوّل ${A}: ${n} ÷ ${b} = ${w} والباقي ${c}، فهو [${w} ${c}/${b}]`,`نقارنه مع ${B}`];return Math.random()<.5?sign(A,B,n,m,s):sign(B,A,m,n,s)}]]
+]})();
+
+</script>
+<script>
+{
+const $=i=>document.getElementById(i), AR='٠١٢٣٤٥٦٧٨٩', L4=['أ','ب','ج','د','هـ'];
+const ar=s=>String(s).replace(/\d/g,d=>AR[d]);
+// question strings -> HTML (all content is the page's own)
+const fr=(a,b)=>`<span class="fr"><b>${a}</b><b>${b}</b></span>`;
+const inline=s=>s
+ .replace(/\[(\d+) (\d+)\/(\d+)\]/g,(m,w,a,b)=>`<span class="mx">${w}${fr(a,b)}</span>`)
+ .replace(/\[(\d+)\/(\d+)\]/g,(m,a,b)=>fr(a,b))
+ .replace(/_(\d)_/g,'<u>$1</u>')
+ .replace(/\{(.)\}/g,(m,c)=>`<span class="sy">${c.replace('<','&lt;').replace('>','&gt;')}</span>`)
+ .replace(/V\(([\d,]+)\|(.)\|([\d,]+)\)/g,'<span class="v"><i></i><i>$1</i><i>$2</i><i>$3</i></span>')
+ .replace(/L\((\d+)\|(\d+)\)/g,'<span class="ld"><span>$1</span><span>$2</span></span>');
+// convert digits outside tags only
+const dig=h=>String(h).replace(/(<[^>]*>)|(\d)/g,(m,t,d)=>t||AR[d]);
+const VENN=`<svg class="venn" viewBox="0 0 330 270" role="img" aria-label="ثلاث دوائر متداخلة: القراءة والرحلات وكرة القدم" fill="none" stroke="currentColor" stroke-width="3"><circle cx="130" cy="105" r="72"/><circle cx="205" cy="105" r="72"/><circle cx="167" cy="168" r="72"/><g fill="currentColor" stroke="none" font-family="Cairo,Arial" font-weight="700" font-size="20" text-anchor="middle"><text x="98" y="92">9</text><text x="237" y="92">8</text><text x="167" y="84">3</text><text x="167" y="134">2</text><text x="122" y="152">5</text><text x="213" y="152">4</text><text x="167" y="212">12</text><text x="98" y="24" font-size="16">القراءة</text><text x="237" y="24" font-size="16">الرحلات</text><text x="167" y="262" font-size="16">كرة القدم</text></g></svg>`;
+const VEN2='<svg class="venn" viewBox="0 0 330 150" role="img" aria-label="دائرتان متداخلتان" fill="none" stroke="currentColor" stroke-width="3"><circle cx="125" cy="80" r="62"/><circle cx="205" cy="80" r="62"/><g fill="currentColor" stroke="none" font-family="Cairo,Arial" font-weight="700" font-size="20" text-anchor="middle"><text x="95" y="87">7</text><text x="165" y="87">3</text><text x="235" y="87">5</text><text x="70" y="16" font-size="15">الرسم</text><text x="262" y="16" font-size="15">السباحة</text></g></svg>';
+const M=s=>dig(inline(s).replace(/\$([^$]+)\$/g,'<span class="big">$1</span>').replace('@VENN@',VENN).replace('@VEN2@',VEN2).replace(/@VEN:(\d+):(\d+):(\d+)@/,(m,x,y,z)=>VEN2.replace('>7<',`>${x}<`).replace('>3<',`>${y}<`).replace('>5<',`>${z}<`)));
+const BY=Object.fromEntries(Q.map(q=>[q.id,q]));
+const TP=TOPICS.map((t,i)=>Q.filter(q=>q.p===i).map(q=>q.id));
+// every idea of the explanation, as [part, idea]
+const IDEAS=TEACH.flatMap((t,i)=>t.ideas.map((_,j)=>[i,j])), IT=s=>{const[i,j]=s.split('.');return TEACH[i].ideas[j].t};
+const MN=['النموذج النهائي الأول','النموذج النهائي الثاني','النموذج النهائي الثالث','النموذج النهائي الرابع'];
+// a brand-new version of a test: a part asks 2 or 3 questions per idea, a final asks one for half of all ideas
+const reg=e=>(e?.qs||[]).forEach(q=>BY[q.id]=q);
+const make=(i,j,k=0,id='x')=>{const g=GEN[i][j];return{...g[k%g.length](),p:i,j,id,gen:1}};
+function version(k){
+ const n=+k[1],l=k[0]==='p'?TEACH[n].ideas.flatMap((_,j)=>Array.from({length:TEACH[n].ideas.length<5?3:2},(_,c)=>[n,j,c])):IDEAS.filter((_,x)=>x%2===n%2).map(([i,j])=>[i,j,Math.random()*9|0]), seen=new Set, r=Date.now().toString(36);
+ return shuffle(l).map(([i,j,c],x)=>{let q,g=0;const o=Math.random()*2|0;do q=make(i,j,c+(GEN[i][j].length>1&&k[0]==='p'?0:o),`${k}.${r}.${x}`);while(seen.has(q.q+q.o)&&g++<20);seen.add(q.q+q.o);return q});
+}
+
+// where each question sits in the printed summary
+const SRC=q=>{if(q.gen)return'';const n=q.n,k=q.id.slice(1);if(q.t==='mc')return`الملخص ص${n<12?1:n<22?2:n<33?3:n<44?4:n<54?5:6}، سؤال ${n}`;if(q.t==='pair')return`الملخص ص7، التوصيل فقرة ${n}`;if(q.t==='tf')return`الملخص ص8، صواب وخطأ ${n}`;return`الملخص ص${/^[1-5]/.test(k)?9:/^[abcdhw]/.test(k)?10:/^[qr]/.test(k)?11:12}، المقالي`};
+const PN=TOPICS.map((t,i)=>`الجزء ${i+1}`);
+// tests: p0..p7 one per part, m0..m3 the finals. 100% in one sitting opens the next.
+// S.T[k] = {qs, ans, pos, hist:[scores], passed, fix:{'part.idea': 0 read again, 1 practise, 2 done}}
+const TNAME=k=>k[0]==='p'?`نموذج ${PN[+k[1]]}: ${TOPICS[+k[1]].n}`:MN[+k[1]];
+const passed=k=>!!S.T[k]?.passed, fixLeft=k=>Object.values(S.T[k]?.fix||{}).filter(x=>x<2).length;
+const openK=k=>{const n=+k[1];return passed(k)||(k[0]==='p'?n<=(S.open||0)||passed('p'+(n-1)):n===0?TP.every((_,i)=>passed('p'+i)):passed('m'+(n-1)))};
+const KEY='math5-v1', blank=()=>({ver:4,open:0,M:{},tab:'study',res:{},st:{},star:0,mute:false,T:{},L:{},pad:true,v:null});
+let S=blank(), F=0, ask=false, last=null, rs=false, rl=false, note='', wst=null, wkey='';
+/* ---------- friend, stars, sounds ---------- */
+const pal=(m,big)=>`<svg class="pal ${m}" viewBox="0 0 80 120" width="${big?120:66}" aria-hidden="true"><rect x="18" y="4" width="44" height="16" rx="8" fill="#ff5a4e"/><rect x="18" y="18" width="44" height="8" fill="#b9c4d9"/><rect x="18" y="26" width="44" height="58" fill="#ffd23f"/><path d="M18 84h44L40 118z" fill="#ffe3b8"/><path d="M33 107h14l-7 11z" fill="#14234f"/><g fill="#14234f">${m==='yes'?'<path d="M25 48q5-9 10 0M45 48q5-9 10 0" fill="none" stroke="#14234f" stroke-width="3.5" stroke-linecap="round"/>':`<circle cx="31" cy="${m==='no'?48:46}" r="4.5"/><circle cx="50" cy="${m==='no'?48:46}" r="4.5"/>`}</g>${m==='yes'?'<path d="M29 58q11 16 22 0z" fill="#14234f"/>':m==='no'?'<circle cx="40" cy="64" r="4.5" fill="#14234f"/>':'<path d="M31 60q9 8 18 0" fill="none" stroke="#14234f" stroke-width="3.5" stroke-linecap="round"/>'}<path d="${m==='yes'?'M18 50L4 32M62 50L76 32':'M18 56L6 70M62 56L74 70'}" stroke="#14234f" stroke-width="4" stroke-linecap="round"/></svg>`;
+const talk=(m,t)=>`<div class="talk" role="status">${pal(m)}<div>${t}</div></div>`;
+let ac;const tone=l=>{if(S.mute)return;try{ac=ac||new (self.AudioContext||self.webkitAudioContext)();ac.resume();l.forEach(([f,t,d])=>{const o=ac.createOscillator(),g=ac.createGain(),z=ac.currentTime+t;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.0001,z);g.gain.exponentialRampToValueAtTime(.18,z+.02);g.gain.exponentialRampToValueAtTime(.0001,z+d);o.connect(g).connect(ac.destination);o.start(z);o.stop(z+d)})}catch(e){}};
+const yay=n=>{tone([[523,0,.15],[659,.1,.15],[784,.2,.3]]);const b=document.createElement('div');b.className='conf';b.setAttribute('aria-hidden','true');b.innerHTML=Array.from({length:n},(_,i)=>`<i style="left:${Math.random()*100}%;background:${['#ffd23f','#ff5a4e','#1d4ed8','#19a866'][i%4]};animation-delay:${(Math.random()*.35).toFixed(2)}s"></i>`).join('');document.body.append(b);setTimeout(()=>b.remove(),2200)};
+const oops=()=>tone([[294,0,.16],[247,.13,.24]]);
+const stars=()=>`★ ${ar(S.star||0)}`, muteT=()=>S.mute?'الصوت مغلق':'الصوت يعمل';
+const save=()=>{const d=JSON.stringify(S);try{localStorage.setItem(KEY,d)}catch(e){try{localStorage.removeItem('math5-ink');localStorage.setItem(KEY,d)}catch(_){}}};
+self.claude?.hot?.snapshot?.(()=>S);
+
+const right=(q,a)=>{
+ if(a==null)return false;
+ if(q.t==='mc'||q.t==='pair'||q.t==='tf')return a===q.a;
+ if(q.t==='order')return a.length===q.a.length&&a.every((x,i)=>q.o[x]===q.o[q.a[i]]);
+ const n=x=>x===''||x==null||x===','?NaN:Number(x.replace(',','.'));
+ return q.f.every((f,i)=>f.slice(1).some(z=>n(z)===n(a[i])));
+};
+const full=(q,a)=>a!=null&&(q.t==='order'?a.length===q.o.length:q.t==='num'?q.f.every((f,i)=>a[i]):true);
+const answer=q=>q.t==='mc'?q.o[q.a]:q.t==='pair'?COLB[q.g][q.a]:q.t==='tf'?(q.a?'صواب':'خطأ'):q.t==='order'?q.a.map(i=>q.o[i]).join(q.sep||(q.id==='e2'?' ، ':' ')):q.f.map(f=>q.f.length>1?`${f[0]}: ${f[1]}`:f[1]).join(' ، ');
+const given=(q,a)=>a==null?'بدون إجابة':q.t==='mc'?q.o[a]:q.t==='pair'?COLB[q.g][a]:q.t==='tf'?(a?'صواب':'خطأ'):q.t==='order'?a.map(i=>q.o[i]).join(q.sep||(q.id==='e2'?' ، ':' '))||'بدون إجابة':q.f.map((f,i)=>q.f.length>1?`${f[0]}: ${a[i]||'—'}`:a[i]||'بدون إجابة').join(' ، ');
+const wrong=()=>Q.filter(q=>S.res[q.id]===0).map(q=>q.id);
+const doneN=i=>TP[i].filter(id=>S.st[id]).length;
+
+/* ---------- home ---------- */
+function home(){
+ const np=TP.filter((_,i)=>passed('p'+i)).length, w=wrong(), nx=TP.findIndex((_,i)=>!passed('p'+i));
+ $('ruler').innerHTML=TOPICS.map((t,i)=>`<button data-a="lesson" data-i="${i}" aria-label="${dig(PN[i])}: ${t.n}">${ar(i+1)}<small>${passed('p'+i)?'★ تم':openK('p'+i)?'مفتوح':'مقفل'}</small></button>`).join('')+
+ `<svg class="pen" style="right:${Math.min(97,Math.max(3,np/8*100))}%" viewBox="0 0 46 46" aria-hidden="true"><path d="M15 0h16v26L23 46 15 26z" fill="#ff5a4e"/><path d="M15 26h16L23 46z" fill="#ffe3b8"/><path d="M20 38h6l-3 8z" fill="#14234f"/></svg>`;
+ $('hs').innerHTML=stars(); $('hm').textContent=muteT(); $('hp').innerHTML=pal(np?'yes':'hi',1);
+ $('cont').textContent=nx<0?'النماذج النهائية':dig(`${S.L[nx]?'أكملي':'ابدئي'} ${PN[nx]}: ${TOPICS[nx].n}`);
+ $('tabs').innerHTML=[['study','الأجزاء'],['exam','النماذج النهائية'],['wrong',`أخطائي (${ar(w.length)})`]].map(t=>`<button role="tab" aria-selected="${S.tab===t[0]}" data-a="tab" data-i="${t[0]}">${t[1]}</button>`).join('');
+ const nt=note?`<div class="fb n" style="grid-column:1/-1;margin:0" role="status">${dig(note)}</div>`:'';
+ const last=k=>{const h=S.T[k]?.hist||[];return h.length?`<span class="hist">محاولاتك: ${h.slice(-5).map(x=>ar(x)+'٪').join('، ')}</span>`:''};
+ const tst=(k,l)=>{const f=fixLeft(k);return`<button class="${passed(k)?'':'yel'}" data-a="test" data-i="${k}">${f?`علاج الأخطاء (باقي ${ar(f)})`:passed(k)?'نموذج جديد للمراجعة':l}</button>`};
+ let h='';
+ if(S.tab==='study')h=TOPICS.map((t,i)=>{const k='p'+i,o=openK(k),n=TP[i].length,d=doneN(i);return`<div class="part ${o?'':'lock'} ${passed(k)?'won':''}"><b class="no">${passed(k)?'★':ar(i+1)}</b><div><h3>${t.n}</h3><span>${t.s}</span></div>${o?`<div class="btns"><button class="go" data-a="lesson" data-i="${i}">١ الشرح</button><button data-a="drill" data-i="${i}">٢ أسئلة الملخص (${ar(d)} من ${ar(n)})</button>${tst(k,'٣ النموذج')}</div><span class="bar"><i style="width:${d/n*100}%"></i></span>${last(k)}`:`<span class="lk">يفتح بعد اجتياز نموذج ${dig(PN[i-1])} بنسبة ١٠٠٪</span>`}</div>`}).join('');
+ if(S.tab==='exam')h=MN.map((n,i)=>{const k='m'+i,o=openK(k);return`<div class="part ${o?'':'lock'} ${passed(k)?'won':''}"><b class="no">${passed(k)?'★':ar(i+1)}</b><div><h3>${n}</h3><span>١٩ سؤالًا من كل الأجزاء، وأرقامه تتغير كل مرة</span></div>${o?`<div class="btns">${tst(k,'ادخلي النموذج')}</div>${last(k)}`:`<span class="lk">${i?`يفتح بعد اجتياز ${MN[i-1]} بنسبة ١٠٠٪`:'يفتح بعد اجتياز الأجزاء الثمانية'}</span>`}</div>`}).join('');
+ if(S.tab==='wrong')h=w.length?`<button class="go" data-a="fix">أعيدي حل ${ar(w.length)} من الأسئلة</button>`+w.map(id=>`<div class="plan" style="margin:0"><small>${TOPICS[BY[id].p].n}</small><div>${M(BY[id].q.replace('@VENN@',''))}</div></div>`).join(''):`<div class="plan" style="margin:0"><h3>لا توجد أخطاء الآن</h3><p>كل سؤال تخطئين فيه يظهر هنا، ويختفي عندما تحلينه صح.</p></div>`;
+ $('list').innerHTML=nt+h; note='';
+ const all=Q.length, done=TP.reduce((s,_,i)=>s+doneN(i),0), nf=MN.filter((_,i)=>passed('m'+i)).length, pc=Math.round((np+nf)/12*100);
+ $('prog').innerHTML=`<div class="pg"><b>${ar(pc)}٪</b><div><h3>اجتازت ${ar(np)} من ٨ أجزاء</h3><span class="bar"><i style="width:${pc}%"></i></span><span>النماذج النهائية: ${ar(nf)} من ٤. أسئلة الملخص: ${ar(done)} من ${ar(all)}</span></div>${rs?'':'<button data-a="rs">ابدئي من جديد</button>'}</div>`+(rs?`<div class="fb n"><b class="t">نبدأ من جديد؟</b>يُمسح التقدم كله: النماذج والنجوم والأخطاء، وترجع الأجزاء مقفلة. لا يمكن استرجاعه.<div class="act"><button data-a="rsno">لا، رجوع</button><button data-a="rskeep">امسحي التقدم وأبقي كتابتي</button><button data-a="rsall">امسحي التقدم والكتابة</button></div></div>`:'');
+ $('plan').innerHTML=`<h3>كيف نمشي؟</h3><ol><li><b>الشرح:</b> فكرة فكرة مع أمثلة جديدة كل مرة، واكتبي بالقلم على أي مكان.</li><li><b>أسئلة الملخص:</b> كل أسئلة الملخص، ويظهر سبب كل صح وكل خطأ.</li><li><b>النموذج:</b> كامل وبدون مساعدة، ولازم ١٠٠٪ في نفس المحاولة.</li><li><b>إذا أخطأتِ:</b> نرجع لشرح الفكرة نفسها، ثم ٣ إجابات صحيحة متتالية، ثم نموذج جديد كامل بأرقام مختلفة.</li></ol><p>تقدمك محفوظ على هذا الجهاز فقط، ولا يراه أحد غيرك.</p>`;
+}
+/* ---------- question ---------- */
+const btnCls=(q,i,a,rev)=>rev?(i===q.a?'good':i===a?'bad':''):(i===a?'sel':'');
+function body(q,a,rev,lock=rev){
+ const d=lock?'disabled':'';
+ if(q.t==='mc'||q.t==='pair'){const o=q.t==='mc'?q.o:COLB[q.g];const od=S.v.perm?.[q.id]||o.map((_,i)=>i);return`<div class="opts">${od.map((i,n)=>`<button ${d} class="${btnCls(q,i,a,rev)}" data-a="pick" data-i="${i}"><span class="k">${L4[n]}</span><span>${M(o[i])}</span></button>`).join('')}</div>`}
+ if(q.t==='tf')return`<div class="opts">${[[1,'صواب ✓'],[0,'خطأ ✗']].map(([i,x])=>`<button ${d} class="${btnCls(q,i,a,rev)}" data-a="pick" data-i="${i}"><span>${x}</span></button>`).join('')}</div>`;
+ if(q.t==='order'){a=a||[];return`<div class="slot tiles" aria-label="إجابتك">${a.map((x,i)=>`<button ${d} class="${rev?(q.a[i]===x?'good':'bad'):'sel'}" data-a="untile" data-i="${i}">${M(q.o[x])}</button>`).join('')||'<span style="color:var(--soft)">إجابتك تظهر هنا</span>'}</div><div class="tiles">${q.o.map((x,i)=>a.includes(i)?'':`<button ${d} data-a="tile" data-i="${i}">${M(x)}</button>`).join('')}</div>`}
+ a=a||[];
+ return`<div class="fields">${q.f.map((f,i)=>`<label>${M(f[0])}<button ${d} class="${rev?(f.slice(1).some(z=>a[i]&&Number(z.replace(',','.'))===Number(a[i].replace(',','.')))?'good':'bad'):i===F?'sel':''}" data-a="field" data-i="${i}">${ar(a[i]||'')||'&nbsp;'}</button></label>`).join('')}</div>`+(lock?'':`<div class="pad">${['1','2','3','4','5','6','7','8','9','0',',','⌫'].map(k=>`<button data-a="key" data-i="${k}" ${k==='⌫'?'aria-label="حذف"':k===','?'aria-label="فاصلة"':''}>${ar(k)}</button>`).join('')}</div>`);
+}
+
+const pages=v=>{ // matching questions share one page inside exams
+ const p=[];for(const id of v.ids){const q=BY[id];if(v.k==='exam'&&q.t==='pair'){const l=p[p.length-1];if(l&&BY[l[0]].t==='pair'&&BY[l[0]].g===q.g){l.push(id);continue}}p.push([id])}return p};
+
+function show(){
+ const v=S.v; $('home').hidden=!!v; $('sess').hidden=!v; save();
+ if(!v)return home();
+ $('st').textContent=ar(v.title); $('ss').innerHTML=stars(); $('mu').textContent=muteT(); const fullv=v.k==='result'||v.k==='fix';
+ $('full').hidden=!fullv; $('qa').hidden=fullv; $('cnt').textContent='';
+ $('work').className='work'+(v.k==='lesson'?' teach':'')+(S.pad?'':' solo'); $('padbox').hidden=!S.pad; tools();
+ if(v.k==='lesson')return lesson(v); if(v.k==='result'){result(v);return ink.open('X')} if(v.k==='fix'){fixPage(v);return ink.open('X')} if(v.k==='skill')return skill(v);
+ const P=pages(v), pg=P[v.pos], ex=v.k==='exam';
+ $('cnt').textContent=`${ar(v.pos+1)} من ${ar(P.length)}`;
+ $('nums').innerHTML=P.map((p,i)=>{const id=p[0],a=v.ans[id];const c=ex?(p.every(x=>full(BY[x],v.ans[x]))?'a':''):v.chk[id]!=null?(v.chk[id]?'r':'w'):'';return`<button class="${c} ${i===v.pos?'on':''}" data-a="goto" data-i="${i}" aria-label="السؤال ${ar(i+1)}">${ar(i+1)}</button>`}).join('');
+ const on=$('nums').querySelector('.on'); if(on){const n=$('nums'),r=on.getBoundingClientRect(),b=n.getBoundingClientRect();n.scrollLeft+=r.left-b.left-b.width/2+r.width/2}
+ const q=BY[pg[0]]; let h='';
+ if(ex&&q.t==='pair'){
+  const B=COLB[q.g], used=pg.map(x=>v.ans[x]);
+  h=`<small class="src">${dig('الملخص ص7، التوصيل')}</small><div class="q">صلي كل فقرة بما يناسبها: اختاري الفقرة ثم اضغطي جوابها.</div>${pg.map((id,i)=>`<div class="m"><span>${M(BY[id].q)}</span><button class="${i===F?'sel':''}" data-a="mrow" data-i="${i}">${v.ans[id]!=null?M(B[v.ans[id]]):'؟'}</button></div>`).join('')}<div class="tiles" style="margin-top:16px">${B.map((x,i)=>`<button data-a="mset" data-i="${i}" ${used.includes(i)?'style="opacity:.45"':''}>${M(x)}</button>`).join('')}</div>`;
+ }else{
+  const a=v.ans[q.id];
+  h=`<small class="src">${dig(SRC(q))}</small><div class="q">${M(q.q)}</div>${ex?body(q,a,false):studyBody(q)}`;
+ }
+ const end=v.pos===P.length-1; h+='<div class="act">';
+ if(ex){
+  if(ask){const left=P.filter(p=>!p.every(id=>full(BY[id],v.ans[id]))).length;h+=`<div class="fb n" style="flex:1 1 100%;margin:0">${left?`باقي ${ar(left)} بدون إجابة. لازم تجاوبين على كل الأسئلة قبل التسليم.`:'هل راجعتِ إجاباتك وتريدين التسليم؟'}</div>${left?'<button class="go" data-a="gap">أروح للسؤال الناقص</button>':'<button data-a="noask">أرجع للاختبار</button><button class="yel" data-a="submit">سلّمي</button>'}`}
+  else h+=`<button data-a="prev" ${v.pos?'':'disabled style="opacity:.4"'}>السابق</button>${end?'':'<button class="go" data-a="next">التالي</button>'}<button class="${end?'yel':''}" data-a="ask">تسليم النموذج</button>`;
+ }else{
+  const rev=solved(v,q);
+  h+=`<button data-a="rule" data-i="${q.p}">ارجعي للشرح</button>`;
+  if(!rev&&(q.t==='num'||q.t==='order'))h+=`<button class="go" data-a="check" ${full(q,v.ans[q.id])?'':'disabled style="opacity:.5"'}>تحققي</button>`;
+  if(!rev&&(v.mi[q.id]||0)>1)h+='<button data-a="reveal">وريني الحل</button>';
+  if(rev)h+=`<button class="go" data-a="${end?'endstudy':'next'}">${end?'إنهاء':'التالي'}</button>`;
+ }
+ $('q').innerHTML=h+'</div>'; ink.open(ex?'T'+v.key+v.pos:'S'+pg[0]);
+}
+const stepsBox=q=>`<ol class="sol">${q.s.map(s=>`<li>${M(s)}</li>`).join('')}</ol>`;
+// one idea, new numbers each time, until three right answers in a row
+function skill(v){
+ const q=v.q,a=v.ans[q.id],ok=v.ok,won=v.run>=3;
+ $('cnt').textContent=''; $('nums').innerHTML='';
+ let h=`<div class="lamps" role="img" aria-label="${ar(v.run)} من ٣ صحيحة متتالية">${[0,1,2].map(i=>`<i class="${i<v.run?'on':''}">${i<v.run?'★':ar(i+1)}</i>`).join('')}<span>٣ إجابات صحيحة متتالية</span></div><div class="q">${M(q.q)}</div>${body(q,a,v.done,v.done)}`;
+ if(v.done)h+=talk(ok?'yes':'no',`<b>${won?'أتقنتِ الفكرة!':ok?'صحيح! كملي':'ليست صحيحة، ونبدأ العد من جديد'}</b>${ok?'':`<br>${q.t==='mc'?M(q.r[a])+'<br>':''}الجواب: <b>${M(answer(q))}</b>${stepsBox(q)}`}`);
+ h+=`<div class="act">${v.done?(won?`<button class="yel" data-a="skend">${v.key?'رجوع لقائمة العلاج':'رجوع للشرح'}</button>`:`${ok?'':`<button data-a="skrule">أشوف الشرح</button>`}<button class="go" data-a="sknext">سؤال جديد</button>`):`<button data-a="skrule">أشوف الشرح</button>${q.t==='mc'?'':`<button class="go" data-a="skcheck" ${full(q,a)?'':'disabled style="opacity:.5"'}>تحققي</button>`}`}</div>`;
+ $('q').innerHTML=h; ink.open('K');
+}
+function fixPage(v){
+ const e=S.T[v.key],l=Object.entries(e.fix||{}),left=fixLeft(v.key);
+ $('full').innerHTML=`<div class="card lesson"><h2>${left?'نعالج الأخطاء فكرة فكرة':'جاهزة لنموذج جديد!'}</h2><p>${left?'لكل فكرة: اقرئي شرحها، ثم حلي ٣ أسئلة صحيحة متتالية.':'النموذج كامل من البداية، وبأرقام مختلفة. لازم ١٠٠٪ في نفس المحاولة.'}</p><div class="lines" style="margin:16px 0">${l.map(([s,x])=>`<button class="${x>1?'good':''}" data-a="heal" data-i="${s}">${x>1?'✓ ':''}${IT(s)}<small>${x>1?'أتقنتِها':x?'باقي ٣ صحيحة متتالية':'نبدأ بالشرح'}</small></button>`).join('')}</div><div class="act"><button data-a="home">الرئيسية</button>${left?'':`<button class="yel" data-a="test" data-i="${v.key}">ابدئي النموذج الجديد</button>`}</div></div>`;
+}
+function drawW(){const w=W[S.v.i],e=$('w');if(e)e.innerHTML=`<p><b>${dig(w.t)}</b></p>`+dig(inline(w.r(wst)))}
+const slides=i=>[...(i?[{k:'rec'}]:[]),...TEACH[i].ideas.map(d=>({k:'idea',d})),{k:'bug'},{k:'back'}];
+function lesson(v){ // S.L[part] = {n: slide, r:{slide:{s: steps uncovered, w: why, g:[choices tapped], ...}}}
+ const L=S.L[v.i]=S.L[v.i]||{n:0,r:{}}, sl=slides(v.i), n=Math.min(v.at??L.n,sl.length-1), x=sl[n], T=TEACH[v.i], z=L.r[n]=L.r[n]||{s:0,w:0,g:[]}, N=['نسترجع','','أمسكي الخطأ','أنتِ المعلمة'];
+ $('cnt').textContent=dig(`${n+1} من ${sl.length}`);
+ $('nums').innerHTML=sl.map((s,i)=>`<button class="${i===n?'on':L.r[i]?'a':''}" data-a="slide" data-i="${i}">${s.k==='idea'?ar(i+(v.i?0:1)):{rec:'↺',bug:'!',back:'✎'}[s.k]}</button>`).join('');
+ let h='';
+ const say=t=>`<div class="tell">${pal('hi')}<div>${M(t)}</div></div>`;
+ if(x.k==='rec'){const p=TEACH[v.i-1];h=`<h2>قبل ما نبدأ: ماذا نتذكر؟</h2>${say('أسئلة سريعة من الجزء السابق. تجاوب من ذاكرتها، ثم اضغطي البطاقة لتشوفي الجواب.')}<div class="cards">${p.rec.map((c,i)=>`<button class="flip ${z.g.includes(i)?'on':''}" data-a="flip" data-i="${i}"><span>${M(c[0])}</span><b>${z.g.includes(i)?M(c[1]):'؟'}</b></button>`).join('')}</div>`}
+ if(x.k==='idea'){const d=x.d;h=`<h2>${d.t}</h2>${say(d.f)}${d.v?`<div class="vis">${M(d.v)}</div>`:''}${d.play?'<div class="play" id="w"></div>':''}
+  <h3>نحلها خطوة خطوة</h3><ol class="steps">${d.s.map((s,i)=>`<li><button class="${i<z.s?'':'hid'} ${i===z.s-1?'pop':''}" data-a="step" data-i="${i}"><span>${M(s)}</span></button></li>`).join('')}</ol>
+  <div class="two"><button class="whyb ${z.w?'':'hid'}" data-a="whyb"><b>ليه سوينا كذا؟</b><span>${M(d.w)}</span></button>${d.m?`<div class="mem"><b>احفظيها كذا</b><span>${M(d.m)}</span></div>`:''}</div>
+  <div class="tog"><h3>نحلها سوا</h3><div class="q">${M(d.g.q)}</div><div class="opts o3">${d.g.o.map((o,i)=>{const on=z.g.includes(i),g=i===d.g.a;return`<button class="${on?(g?'good':'bad'):''}" data-a="tog" data-i="${i}"><span>${M(o)}</span>${on?`<span class="ic">${g?'✓':'✗'}</span>`:''}<span class="why ${on?'':'hid2'}">${M(d.g.r[i])}</span></button>`}).join('')}</div></div>
+  <div class="tog"><h3>أمثلة بلا نهاية</h3>${z.ex?`<div class="q">${M(z.ex.q)}</div>${z.ex.o&&z.ex.t!=='num'?`<div class="chips">${z.ex.o.map(o=>`<span>${M(o)}</span>`).join('')}</div>`:''}<ol class="steps">${z.ex.s.map((s,i)=>`<li><button class="${i<z.xs?'':'hid'}" data-a="exs" data-i="${i}"><span>${M(s)}</span></button></li>`).join('')}</ol>`:'<p>كل مرة مثال جديد بأرقام مختلفة على نفس الفكرة، وتكشفون حله خطوة خطوة.</p>'}<div class="act"><button data-a="exn">${z.ex?'مثال آخر':'أعطيني مثالًا جديدًا'}</button><button class="yel" data-a="train">${S.M[v.i+'.'+(n-(v.i?1:0))]?'✓ أتقنتها، أتمرن مرة ثانية':'أتمرن وحدي: ٣ صحيحة متتالية'}</button></div></div>`}
+ if(x.k==='bug'){const b=T.bug,f=z.g.includes(b.a);h=`<h2>أمسكي الخطأ</h2>${say(b.q+' اضغطي السطر الغلط.')}<div class="lines">${b.l.map((l,i)=>`<button class="${z.g.includes(i)?(i===b.a?'bad':'sel'):''}" data-a="tog" data-i="${i}">${M(l)}${z.g.includes(i)?`<b> ${i===b.a?'هنا الخطأ!':'السطر هذا ليس أول خطأ'}</b>`:''}</button>`).join('')}</div><div class="fb y ${f?'':'hid2'}"><b class="t">التصحيح</b>${M(b.x)}</div>`}
+ if(x.k==='back')h=`<h2>أنتِ المعلمة الآن</h2>${say('اعكسوا الأدوار: اشرحي أنتِ لأبوك أو أمك أو صاحبتك، واكتبي بالقلم. الذي يشرح لا ينسى. اضغطي على كل واحدة شرحتيها.')}<div class="lines">${T.back.map((l,i)=>`<button class="${z.g.includes(i)?'good':''}" data-a="chk" data-i="${i}">${z.g.includes(i)?'✓':'○'} ${M(l)}</button>`).join('')}</div>`;
+ const end=n===sl.length-1;
+ h+=`<div class="act"><button data-a="slide" data-i="${n-1}" ${n?'':'disabled style="opacity:.4"'}>السابق</button>${v.back?`<button class="yel" data-a="back">${v.back.k==='skill'?'فهمت الفكرة، أبدأ الأسئلة':'رجوع للسؤال'}</button>`:''}${end?`<button data-a="drill" data-i="${v.i}">أسئلة الملخص</button><button class="yel" data-a="test" data-i="p${v.i}">نموذج ${dig(PN[v.i])}</button>`:`<button class="go" data-a="slide" data-i="${n+1}">فهمت، التالي</button>`}</div>`;
+ if(end&&!v.back&&(doneN(v.i)||S.T['p'+v.i]))h+=rl?`<div class="fb n">يُمسح تقدم هذا الجزء ونموذجه، ويرجع الجزء الذي بعده مقفلًا حتى تجتازه من جديد. متأكد؟<div class="act"><button data-a="rlno">لا</button><button data-a="rsles">نعم، امسحي</button></div></div>`:'<div class="act"><button data-a="rl">أعيدي هذا الجزء من الصفر</button></div>';
+ if(wkey!==v.i){wkey=v.i;wst=W[v.i].s}
+ $('q').innerHTML=h; drawW(); ink.open(`L${v.i}.${n}`);
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b)return;wst=W[S.v.i].u(wst,b.dataset.w);tone([[600,0,.08]]);drawW()});
+const bars=(ids,ok)=>TOPICS.map((t,i)=>{const a=ids.filter(id=>BY[id].p===i);if(!a.length)return'';const r=a.filter(ok).length;return`<div class="tb"><span>${t.n}</span><span class="bar"><i style="width:${r/a.length*100}%"></i></span><span>${ar(r)} من ${ar(a.length)}</span></div>`}).join('');
+function result(v){
+ if(v.key)return testResult(v); const test=false, ok=id=>test?right(BY[id],v.ans[id]):!!v.chk[id], an=id=>test?v.ans[id]:(v.first||v.ans)[id], bad=v.ids.filter(id=>!ok(id));
+ if(!test){const r=v.ids.length-bad.length;$('full').innerHTML=`<div class="card lesson"><div style="text-align:center">${pal('yes',1)}<div class="score">${ar(r)} من ${ar(v.ids.length)}</div><h2>من أول محاولة</h2></div><h3>نتيجتك في التدريب</h3>${bars(v.ids,ok)}<div class="act">${bad.length?'<button data-a="fixthese">أعيدي تدريب الأخطاء</button>':''}${v.p!=null?`<button class="yel" data-a="test" data-i="p${v.p}">ادخلي نموذج ${dig(PN[v.p])}</button>`:''}<button class="go" data-a="home">الرئيسية</button></div></div>`;return}
+ }
+function testResult(v){
+ const e=S.T[v.key],ids=e.qs.map(q=>q.id),ok=id=>right(BY[id],v.ans[id]),bad=ids.filter(id=>!ok(id)),all=ids.length,d=all-bad.length,n=+v.key[1],nk=v.key[0]==='p'?(n<7?'p'+(n+1):'m0'):n<3?'m'+(n+1):null;
+ $('full').innerHTML=`<div class="card lesson"><div style="text-align:center">${pal(bad.length?'hi':'yes',1)}<div class="score">${ar(Math.floor(d/all*100))}٪</div><h2>${bad.length?'محاولة طيبة، نتعلم من الخطأ':'اجتزتِ النموذج! أحسنتِ'}</h2><p>${ar(d)} من ${ar(all)} صحيحة في هذه المحاولة${e.hist.length>1?`. محاولاتك: ${e.hist.slice(-5).map(x=>ar(x)+'٪').join('، ')}`:''}</p></div>
+ ${v.key[0]==='m'?`<h3>نتيجتك في كل جزء</h3>${bars(ids,ok)}`:''}
+ ${bad.length?`<div class="act"><button class="yel" data-a="test" data-i="${v.key}">نعالج الأخطاء ثم نموذج جديد</button></div><h3>نشوف الأخطاء</h3><p>النموذج القادم أرقامه مختلفة، فافهمي الطريقة ولا تحفظي الجواب.</p>${bad.map(id=>{const q=BY[id],a=v.ans[id];return`<div class="rev"><small class="src">${IT(q.p+'.'+q.j)}</small><div class="q">${M(q.q)}</div><div style="color:var(--red)">إجابتك: ${M(given(q,a))}</div>${q.t==='mc'?`<div>✗ ${M(q.r[a])}</div>`:''}<div style="color:var(--ok)"><b>الجواب: ${M(answer(q))}</b></div>${stepsBox(q)}</div>`}).join('')}`
+ :`<div class="act"><button data-a="home">الرئيسية</button>${nk?`<button class="yel" data-a="${nk[0]==='p'?'lesson':'test'}" data-i="${nk[0]==='p'?nk[1]:nk}">${nk[0]==='p'?dig('ننتقل إلى '+PN[+nk[1]]+': '+TOPICS[+nk[1]].n):MN[+nk[1]]}</button>`:''}</div>${nk?'':'<h2 style="text-align:center;margin-top:18px">خلصتِ كل الأجزاء وكل النماذج بنسبة ١٠٠٪. جاهزة للاختبار!</h2>'}`}</div>`;
+}
+const study=(title,ids,pos=0)=>{S.v={k:'study',title,ids,pos,ans:{},chk:{},tr:{},first:{},mi:{},sol:{}};last=null};
+const choice=q=>q.t==='mc'||q.t==='tf'||q.t==='pair';
+const solved=(v,q)=>choice(q)?(v.tr[q.id]||[]).includes(q.a):!!v.sol[q.id];
+const why=(q,i)=>i===q.a||q.t==='tf'?q.x:q.t==='mc'?R[q.n][i]:`هذا جواب فقرة ثانية: ${Q.find(z=>z.g===q.g&&z.a===i).q}`;
+function grade(q){ // the first try decides the mark, later tries are for learning
+ const v=S.v,ok=right(q,v.ans[q.id]),one=v.chk[q.id]==null;
+ if(one){v.chk[q.id]=ok?1:0;v.first[q.id]=JSON.parse(JSON.stringify(v.ans[q.id]));S.st[q.id]=1;S.res[q.id]=ok?1:0}
+ if(ok){S.star=(S.star||0)+(one?3:1);yay(one?36:14)}else oops();return ok}
+function studyBody(q){
+ const v=S.v,d=solved(v,q),t=v.tr[q.id]||[],a=v.ans[q.id];let h='',m='hi',s='فكّري، ثم اضغطي الجواب اللي تشوفينه صح';
+ if(choice(q)){
+  const o=q.t==='mc'?q.o:q.t==='pair'?COLB[q.g]:['خطأ','صواب'], ord=q.t==='tf'?[1,0]:o.map((_,i)=>i);
+  h=`<div class="opts">${ord.map(i=>{const on=t.includes(i),g=i===q.a;return`<button class="${on?(g?'good':'bad'):''} ${on&&last===i?'pop':''}" data-a="pick" data-i="${i}"><span class="k">${q.t==='tf'?'':L4[i]}</span><span>${M(o[i])}</span>${on?`<span class="ic" aria-label="${g?'صحيح':'خطأ'}">${g?'✓':'✗'}</span><span class="why">${M(why(q,i))}</span>`:''}</button>`}).join('')}</div>`;
+  if(d){m='yes';s=(v.chk[q.id]?'أحسنتِ! من أول مرة، لك 3 نجوم.':'ممتازة، عرفتِ الصح! لك نجمة.')+(q.t==='tf'?'':' اضغطي باقي الخيارات وشوفي ليش خطأ.')}
+  else if(t.length){m='no';s='قريبة! اقرئي السبب تحت العلامة وجربي مرة ثانية.'}
+ }else{
+  const miss=v.mi[q.id]||0;h=body(q,a,d||v.bad===q.id,d);
+  if(d){m=v.sol[q.id]===2?'hi':'yes';s=`<b>${v.sol[q.id]===2?'هذا الحل: '+M(answer(q)):v.chk[q.id]?'أحسنتِ! من أول مرة، لك 3 نجوم.':'ممتازة، صححتِها! لك نجمة.'}</b><br>${M(q.x)}`}
+  else if(miss){m='no';s=`<b>ليست صحيحة بعد.</b> ${M(H[q.id])}`}
+  else s=q.t==='order'?'اضغطي الكلمات بالترتيب':'اكتبي الناتج بالأزرار، واستعملي المسودة';
+ }
+ return h+talk(m,dig(s));
+}
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+function openTest(k){
+ let e=S.T[k];
+ if(!e?.qs||e.done){e=S.T[k]={hist:e?.hist||[],passed:!!e?.passed,qs:version(k),ans:{},pos:0};reg(e);ink.drop(e.qs.map((_,i)=>'T'+k+i))}
+ S.v={k:'exam',key:k,title:TNAME(k),ids:e.qs.map(q=>q.id),pos:e.pos||0,ans:e.ans};
+}
+const cur=()=>{const v=S.v;return v.k==='skill'?v.q:BY[pages(v)[v.pos][0]]};
+const newSkill=(s,key,from,at)=>{const[i,j]=s.split('.').map(Number);return{k:'skill',title:TEACH[i].ideas[j].t,s,key,from,at,i,j,run:0,c:Math.random()*2|0,q:make(i,j,0),ans:{},done:false}};
+const skDone=()=>{const v=S.v;v.done=true;v.ok=right(v.q,v.ans[v.q.id]);v.run=v.ok?v.run+1:0;if(v.ok){S.star=(S.star||0)+1;yay(v.run>=3?60:16)}else oops();if(v.run>=3){S.M[v.s]=1;if(v.key&&S.T[v.key]?.fix)S.T[v.key].fix[v.s]=2}};
+const slot=()=>{const v=S.v,L=S.L[v.i],n=v.at??L.n;return[L.r[n],n]};
+
+/* ---------- actions ---------- */
+const move=(d)=>{S.v.pos+=d;keep();F=0;last=null;ask=false;S.v.bad=null;top0()}, top0=()=>{document.querySelectorAll('.conf').forEach(e=>e.remove());scrollTo(0,0)};
+const keep=()=>{const v=S.v;if(v?.k==='exam'&&S.T[v.key])Object.assign(S.T[v.key],{ans:v.ans,pos:v.pos})};
+const go=()=>{F=0;ask=false;rs=rl=false;top0()};
+const A={
+ slide:i=>{if(S.v.at!=null)S.v.at=+i;else S.L[S.v.i].n=+i;rl=false;top0()},
+ step:i=>{const[z]=slot();z.s=+i<z.s?+i:+i+1;tone([[520+60*z.s,0,.1]])},
+ whyb:()=>{const[z]=slot();z.w=z.w?0:1},
+ flip:i=>A.chk(i),
+ chk:i=>{const[z]=slot();z.g=z.g.includes(+i)?z.g.filter(x=>x!==+i):[...z.g,+i];tone([[600,0,.1]])},
+ tog:i=>{const[z,sn]=slot(),s=slides(S.v.i)[sn],a=s.k==='bug'?TEACH[S.v.i].bug.a:s.d.g.a;if(z.g.includes(+i))return;const was=z.g.includes(a);z.g.push(+i);if(was)return;+i===a?yay(24):oops()},
+ exn:()=>{const[z,n]=slot(),j=n-(S.v.i?1:0);z.xc=(z.xc||0)+1;z.ex=make(S.v.i,j,z.xc);z.xs=0;tone([[600,0,.1]])},
+ exs:i=>{const[z]=slot();z.xs=+i<z.xs?+i:+i+1;tone([[520+60*z.xs,0,.1]])},
+ train:()=>{const[,n]=slot(),i=S.v.i;S.v=newSkill(i+'.'+(n-(i?1:0)),null,i,n);go()},
+ heal:s=>{const k=S.v.key,i=+s[0],e=S.T[k],sk=newSkill(s,k);if(e.fix[s]){S.v=sk;return go()}e.fix[s]=1;S.v={k:'lesson',i,at:+s.slice(2)+(i?1:0),title:dig(`${PN[i]}: ${TOPICS[i].n}`),back:sk};go()},
+ skcheck:()=>skDone(), sknext:()=>{const v=S.v;v.c++;v.q=make(v.i,v.j,v.c);v.ans={};v.done=false;ink.drop(['K']);F=0;top0()},
+ skrule:()=>{const b=S.v;if(b.done&&!b.ok){b.c++;b.q=make(b.i,b.j,b.c);b.ans={};b.done=false}S.v={k:'lesson',i:b.i,at:b.j+(b.i?1:0),title:dig(`${PN[b.i]}: ${TOPICS[b.i].n}`),back:b};go()},
+ skend:()=>{const v=S.v;if(v.key)S.v={k:'fix',key:v.key,title:'علاج '+TNAME(v.key)};else{A.lesson(v.from);S.L[v.from].n=v.at}go()},
+ test:k=>{const n=+k[1];if(!openK(k)){note=k[0]==='p'?`نموذج ${PN[n]} مقفل. اجتازي ${PN[n-1]} أولًا بنسبة 100٪.`:'هذا النموذج مقفل، أكملي الذي قبله بنسبة 100٪.';S.v=null;return go()}
+  const left=k[0]==='p'&&!passed(k)?TP[n].length-doneN(n):0;if(left&&!S.T[k]){note=`قبل النموذج أكملي أسئلة الملخص في ${PN[n]}، باقي ${left}.`;S.v=null;S.tab='study';return go()}
+  if(fixLeft(k)||(S.T[k]?.fix&&S.v?.k==='result'))S.v={k:'fix',key:k,title:'علاج '+TNAME(k)};else openTest(k);go()},
+ gap:()=>{const v=S.v,g=pages(v).findIndex(p=>!p.every(id=>full(BY[id],v.ans[id])));v.pos=g;F=0;ask=false;top0()},
+ padt:()=>{S.pad=!S.pad},
+ rl:()=>{rl=true}, rlno:()=>{rl=false},
+ tab:i=>{S.tab=i;rs=false},
+ rs:()=>{rs=true}, rsno:()=>{rs=false},
+ rskeep:()=>{S={...blank(),mute:S.mute,pad:S.pad};rs=false;wkey=''},
+ rsall:()=>{S={...blank(),mute:S.mute,pad:S.pad};rs=false;wkey='';ink.wipeAll()},
+ rsles:()=>{const i=S.v.i;TP[i].forEach(id=>{delete S.st[id];delete S.res[id]});delete S.T['p'+i];delete S.L[i];wkey='';Object.keys(S.M).filter(s=>+s[0]===i).forEach(s=>delete S.M[s]);if(S.open>i)S.open=i;go()},
+ home:()=>{keep();S.v=null;go()},
+ cont:()=>{const n=TP.findIndex((_,i)=>!passed('p'+i));if(n<0)S.tab='exam';else A.lesson(n)},
+ lesson:i=>{i=+i;if(!openK('p'+i)){note=`${PN[i]} مقفل. اجتازي نموذج ${PN[i-1]} أولًا بنسبة 100٪.`;S.v=null;S.tab='study';return go()}S.v={k:'lesson',i,title:dig(`${PN[i]}: ${TOPICS[i].n}`)};go()},
+ drill:i=>{i=+i;if(!openK('p'+i))return A.lesson(i);const left=TP[i].filter(id=>!S.st[id]);study(dig(`أسئلة الملخص، ${PN[i]}`),left.length?left:TP[i]);S.v.p=i;go()},
+ rule:i=>{const b=S.v;S.v={k:'lesson',i:+i,title:TOPICS[i].n,back:b};go()},
+ back:()=>{S.v=S.v.back;go()},
+ fix:()=>{study('أخطائي',wrong());go()},
+ fixthese:()=>{const v=S.v;study('إعادة الأخطاء',v.ids.filter(id=>!v.chk[id]));S.v.p=v.p;go()},
+ goto:i=>{move(+i-S.v.pos)}, next:()=>move(1), prev:()=>move(-1),
+ pick:i=>{const v=S.v,q=cur();if(v.k==='skill'){if(v.done)return;v.ans[q.id]=+i;return skDone()}if(v.k!=='study'){v.ans[q.id]=+i;return}
+  const t=v.tr[q.id]=v.tr[q.id]||[],was=solved(v,q);last=+i;if(t.includes(+i))return;t.push(+i);if(was)return;v.ans[q.id]=+i;grade(q)},
+ tile:i=>{const v=S.v,id=cur().id;v.bad=null;v.ans[id]=[...(v.ans[id]||[]),+i]},
+ untile:i=>{const v=S.v,id=cur().id;v.bad=null;v.ans[id]=v.ans[id].filter((x,j)=>j!==+i)},
+ field:i=>{F=+i},
+ key:k=>{const v=S.v,q=cur(),a=v.ans[q.id]=v.ans[q.id]||q.f.map(()=>'');v.bad=null;let s=a[F]||'';if(k==='⌫')s=s.slice(0,-1);else if(k===','){if(!s.includes(','))s=(s||'0')+','}else if(s.length<12)s+=k;a[F]=s},
+ check:()=>{const v=S.v,q=BY[pages(v)[v.pos][0]];if(grade(q)){v.sol[q.id]=1;v.bad=null}else{v.mi[q.id]=(v.mi[q.id]||0)+1;v.bad=q.id}},
+ reveal:()=>{const v=S.v;v.bad=null;v.sol[pages(v)[v.pos][0]]=2},
+ mute:()=>{S.mute=!S.mute;tone([[660,0,.15]])},
+ mrow:i=>{F=+i},
+ mset:i=>{const v=S.v,p=pages(v)[v.pos];p.forEach(id=>{if(v.ans[id]===+i)delete v.ans[id]});v.ans[p[F]]=+i;const n=p.findIndex(id=>v.ans[id]==null);if(n>=0)F=n},
+ ask:()=>{ask=true}, noask:()=>{ask=false},
+ submit:()=>{const v=S.v,e=S.T[v.key];ask=false;const bad=e.qs.filter(q=>!right(q,v.ans[q.id])),n=e.qs.length-bad.length,win=!bad.length;
+  e.hist.push(Math.floor(n/e.qs.length*100));e.done=true;e.ans=v.ans;S.star=(S.star||0)+n;
+  if(win){e.passed=true;e.fix=null}else{e.fix={};bad.sort((x,y)=>x.p-y.p||x.j-y.j).forEach(q=>e.fix[q.p+'.'+q.j]=0)}
+  S.v={k:'result',key:v.key,ans:v.ans,title:'نتيجة '+v.title};top0();win?yay(110):tone([[440,0,.2],[523,.18,.25]])},
+ endstudy:()=>{const v=S.v,d=v.ids.filter(id=>v.chk[id]!=null);S.v={...v,ids:d,k:'result',kind:'study',title:'نتيجة التدريب'};top0();yay(60)},
+ tool:i=>{ink.set(i);tools()}, undo:()=>ink.undo(), wipe:()=>ink.clear(), pwipe:()=>ink.clear('pad')
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a;A[a](b.dataset.i);if(!['undo','wipe','pwipe','tool'].includes(a))show()});
+document.addEventListener('keydown',e=>{const v=S.v;if(!v||!['exam','study','skill'].includes(v.k)||e.metaKey||e.ctrlKey)return;const q=cur();if(q.t!=='num'||v.k==='study'&&solved(v,q)||v.k==='skill'&&v.done)return;let k=e.key;const i=AR.indexOf(k);if(i>=0)k=String(i);if(/^[.,٫]$/.test(k))k=',';if(k==='Backspace')k='⌫';if(/^[\d,⌫]$/.test(k)){e.preventDefault();A.key(k);show()}});
+
+/* ---------- pen: writes on the whole page (over the card) and on the scratch pad ----------
+ Apple Pencil always writes and the finger scrolls and taps. Without a pencil, choosing a tool lets the finger write; the hand goes back to scrolling. */
+const TOOLS=[['hand','يد: تصفح بالإصبع'],['ink','قلم كحلي'],['#e0392d','قلم أحمر'],['#0d8a52','قلم أخضر'],['#1d6fe8','قلم أزرق'],['hl','تظليل'],['er','ممحاة']];
+const ICO={hand:'<path d="M8 13V6a1.5 1.5 0 013 0v5V4a1.5 1.5 0 013 0v7V5a1.5 1.5 0 013 0v8l1-2a1.600 1.600 0 013 1l-3 7a5 5 0 01-5 3h-2a5 5 0 01-4-2l-4-6a1.500 1.500 0 012-2z"/>',hl:'<path d="M5 15l8-9 5 4-8 9H5z" fill="#ffd23f"/><path d="M4 22h16" stroke-width="3"/>',er:'<path d="M9 20l-5-5L14 5l6 6-9 9zM9 10l6 6M9 20h11"/>'};
+const ink=(()=>{
+ let tool='hand',lastPen='ink',pen=false,cur=null,book={},drag=false,own=false,t=0;
+ try{book=JSON.parse(localStorage.getItem('math5-ink'))||{}}catch(e){}
+ const store=()=>{clearTimeout(t);t=setTimeout(()=>{let s=JSON.stringify(book);while(s.length>2e6){const k=Object.keys(book)[0];delete book[k];s=JSON.stringify(book)}try{localStorage.setItem('math5-ink',s)}catch(e){}},500)};
+ const mk=(c,page)=>{const x=c.getContext('2d');let key='',W0=0,H0=0,X0=0;const hist=[];
+  const get=()=>book[key]||[], ox=()=>X0; // page ink hangs from the card's right edge, where the text starts
+  const line=(s,from=0)=>{const p=s.p;x.strokeStyle=s.c==='ink'?(page?getComputedStyle(document.body).color:'#14234f'):s.c==='hl'?'#ffd400':s.c;x.globalAlpha=s.c==='hl'?.38:1;x.lineWidth=s.c==='hl'?20:3.2;x.lineCap=x.lineJoin='round';x.beginPath();x.moveTo(p[from]+ox(),p[from+1]);if(p.length-from<4)x.lineTo(p[from]+ox()+.1,p[from+1]);for(let i=from+2;i<p.length;i+=2)x.lineTo(p[i]+ox(),p[i+1]);x.stroke();x.globalAlpha=1};
+  const draw=()=>{x.clearRect(0,0,W0,H0);for(const s of get())line(s)};
+  const fit=()=>{const w=c.clientWidth,h=c.clientHeight;if(!w||!h)return;const q=$('q'),X=!page?0:$('qa').hidden?w:q.offsetLeft+q.offsetWidth;const mv=X!==X0;X0=X;const d=Math.min(devicePixelRatio||1,Math.sqrt(11e6/(w*h)));if(w!==W0||h!==H0){W0=w;H0=h;c.width=Math.round(w*d);c.height=Math.round(h*d);x.setTransform(d,0,0,d,0,0);draw()}else if(mv)draw()};
+  const at=e=>{const r=c.getBoundingClientRect();return[Math.round((e.clientX-r.left-c.clientLeft-ox())*10)/10,Math.round((e.clientY-r.top-c.clientTop)*10)/10]};
+  const snap=()=>{hist.push([key,JSON.stringify(get())]);if(hist.length>40)hist.shift()};
+  const rub=(X,Y)=>{const R=13,out=[];let hit=false;for(const s of get()){let q=[];const p=s.p,cut=()=>{if(q.length)out.push({c:s.c,p:q});q=[]};let any=false;
+    for(let i=0;i<p.length;i+=2){ // points far apart are filled in, so a fast line can still be cut in the middle
+     const n=i?Math.max(1,Math.ceil(Math.hypot(p[i]-p[i-2],p[i+1]-p[i-1])/6)):1;
+     for(let k=1;k<=n;k++){const a=i?p[i-2]+(p[i]-p[i-2])*k/n:p[0],b=i?p[i-1]+(p[i+1]-p[i-1])*k/n:p[1];if(Math.hypot(a-X,b-Y)<R+(s.c==='hl'?8:0)){any=true;cut()}else q.push(Math.round(a*10)/10,Math.round(b*10)/10)}}
+    if(any){hit=true;cut()}else out.push(s)}
+   if(hit){book[key]=out;draw()}};
+  return{c,page,fit,draw,at,snap,rub,line,get,add:s=>{(book[key]=book[key]||[]).push(s)},pop:()=>{book[key].pop();draw()},open:k=>{key=k;fit();draw()},
+   undo(){const i=hist.map(h=>h[0]).lastIndexOf(key);if(i<0)return false;book[key]=JSON.parse(hist.splice(i,1)[0][1]);draw();return true},
+   clear(){if(!get().length)return;snap();book[key]=[];draw()},forget(){hist.length=0}}};
+ const page=mk($('ink'),true), pad=mk($('cv'),false);let lastS=page;
+ const mode=()=>tool==='hand'?lastPen:tool;
+ document.addEventListener('pointerdown',e=>{own=false;drag=false;
+  if(!S.v||e.button>0||e.target.closest('.tools,.top'))return;
+  if(e.pointerType==='pen'&&!pen){pen=true;tools()}
+  const onPad=e.target===pad.c, touch=e.pointerType==='touch';
+  if(touch&&pen)return; if(!onPad&&!e.target.closest('#stage'))return;
+  if(!onPad&&e.pointerType!=='pen'&&tool==='hand')return;
+  if(cur){if(cur.s&&!cur.moved)cur.f.pop();cur=null;return}
+  own=true;const f=onPad?pad:page,m=mode(),p=f.at(e);f.fit();f.snap();lastS=f;
+  cur={id:e.pointerId,f,m,x:e.clientX,y:e.clientY,moved:false,tgt:e.target};
+  if(m==='er')f.rub(...p);else{cur.s={c:m,p:[...p]};f.add(cur.s);if(!cur.tgt.closest('button'))f.line(cur.s)}
+ },true);
+ document.addEventListener('pointermove',e=>{if(!cur||cur.id!==e.pointerId)return;const ev=e.getCoalescedEvents?.()||[];
+  if(!cur.moved&&Math.hypot(e.clientX-cur.x,e.clientY-cur.y)>6)cur.moved=true;
+  const from=cur.s?cur.s.p.length-2:0;for(const z of ev.length?ev:[e]){const p=cur.f.at(z);cur.s?cur.s.p.push(...p):cur.f.rub(...p)}
+  if(cur.s)cur.m==='hl'?cur.f.draw():cur.f.line(cur.s,from)},true);
+ const up=e=>{if(!cur||cur.id!==e.pointerId)return;const k=cur;cur=null;const b=k.tgt.closest('button');
+  if(!k.moved&&b&&e.type==='pointerup'){ // a still tap on a button is a press, not a dot
+   k.f.undo();if(e.pointerType!=='mouse'&&!b.disabled&&b.isConnected){drag=false;b.click();drag=true;setTimeout(()=>drag=false,60)}return}
+  if(k.moved){drag=true;setTimeout(()=>drag=false,60)}if(k.s&&k.s.p.length>4)k.f.draw();store()};
+ document.addEventListener('pointerup',up,true);document.addEventListener('pointercancel',up,true);
+ document.addEventListener('click',e=>{if(drag&&e.isTrusted){e.preventDefault();e.stopImmediatePropagation()}},true);
+ for(const n of['touchstart','touchmove'])document.addEventListener(n,e=>{if(own&&cur&&e.cancelable)e.preventDefault()},{passive:false,capture:true});
+ const ro=new ResizeObserver(()=>{page.fit();pad.fit()});ro.observe($('stage'));ro.observe($('cv'));
+ return{open(k){page.open(k);pad.open('P'+k)},set(m){tool=m;if(m!=='hand'&&m!=='er')lastPen=m;if(m==='hand'&&lastPen==='er')lastPen='ink';},
+  undo(){(lastS.undo()||(lastS===page?pad:page).undo());store()},clear(w){const f=w==='pad'?pad:page;f.clear();lastS=f;store()},
+  drop(ks){ks.forEach(k=>{delete book[k];delete book['P'+k]});page.forget();pad.forget();store()},wipeAll(){book={};page.forget();pad.forget();store()},get tool(){return tool},get pen(){return pen},get last(){return lastPen}}})();
+function tools(){document.documentElement.classList.toggle('draw',ink.tool!=='hand'&&!ink.pen);$('tools').innerHTML=TOOLS.map(([k,n])=>{const on=ink.tool===k||ink.tool==='hand'&&ink.pen&&k===ink.last;return`<button data-a="tool" data-i="${k}" aria-label="${n}" title="${n}" aria-pressed="${on}">${ICO[k]?`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">${ICO[k]}</svg>`:`<i style="background:${k==='ink'?'var(--ink)':k}"></i>`}</button>`}).join('')+`<span class="sep"></span><button data-a="undo">تراجع</button><button data-a="wipe">مسح الكتابة</button><button data-a="padt">${S.pad?'إخفاء المسودة':'المسودة'}</button>`}
+
+const start=d=>{let o=d&&d.res?d:null;if(!o)try{o=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+ if(o&&o.res){const old=o.ver!==4;S=Object.assign(blank(),o);
+  if(old){let n=0;while(n<7&&o.T?.['p'+n]?.passed)n++; // tests used to repeat the same questions: keep the parts open, take the new tests afresh
+   S.open=n;S.T={};S.M={};S.L={};S.v=null;S.ver=4;S.tab='study'}
+  Object.values(S.T).forEach(reg)}
+ show()};
+self.claude?.hot?.ready?self.claude.hot.ready(start):start();
+}
+
+</script>
+</body>
+</html>
